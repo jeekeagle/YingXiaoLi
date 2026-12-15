@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>理念落地对照</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .tbl { position: absolute; left: var(--pad); top: 246px; width: 1700px; }
+  .hd, .tr { display: flex; align-items: flex-start; }
+  .hd { padding-bottom: 20px; border-bottom: 3px solid var(--ink); }
+  .hd div { font-size: 22px; letter-spacing: 0.14em; color: var(--ink-3); }
+  .tr { padding: 24px 0; border-bottom: 1px solid var(--line-soft); }
+  .c1 { width: 330px; font-size: 28px; font-weight: 900; line-height: 1.4; padding-right: 30px; }
+  .c2 { width: 560px; font-size: 23px; color: var(--ink-2); line-height: 1.65; padding-right: 34px; }
+  .c3 { flex: 1; font-size: 23px; color: var(--ink-2); line-height: 1.65; }
+  .tr.on .c1 { color: var(--accent); }
+  .tr.on .c3 { color: var(--ink); }
+  .tail { position: absolute; left: var(--pad); top: 902px; width: 1700px; font-size: 25px; color: var(--ink-2); line-height: 1.7; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">理念如果只写在文档里，就只是口号</div>
+  <div class="rule"></div>
+
+  <div class="tbl">
+    <div class="hd"><div class="c1">理念</div><div class="c2">系统里的机制</div><div class="c3">老师与学生能看到什么</div></div>
+    <div class="tr"><div class="c1">经验先于概念</div><div class="c2">理论智能体只在每一轮的最后一步被调用，输入是已算出的结果</div><div class="c3">学生先看到数字与归因，然后才看到「这叫定位理论」</div></div>
+    <div class="tr"><div class="c1">结果不可商量</div><div class="c2">结算引擎是纯函数，不查库、不调模型、不依赖时间</div><div class="c3">同一个方案重放一遍，数字一模一样</div></div>
+    <div class="tr on"><div class="c1">数字由代码算<br>语言由模型写</div><div class="c2">智能体的输入只有事实清单，没有任何智能体能新增数字</div><div class="c3">教练会指出「你写的数字与归因不一致」——它读的是事实</div></div>
+    <div class="tr"><div class="c1">课由教师编</div><div class="c2">一堂课的全部设计落在阶段数组里，平台不写教学内容</div><div class="c3">装配器里拖顺序、勾资产、改刻度，零代码换一堂课</div></div>
+    <div class="tr"><div class="c1">换资产就是换课</div><div class="c2">同一引擎换人群、换角色、换阶段编排、换介质</div><div class="c3">案例一与案例二同一个引擎，结论却相反</div></div>
+    <div class="tr"><div class="c1">培养判断力<br>而非操作能力</div><div class="c2">教练不给答案只追问；不新增数字；学生原文要落库</div><div class="c3">学生写「应该加投放」，教练问「这条归因指的是哪一类流失」</div></div>
+    <div class="tr"><div class="c1">结论要能划边界</div><div class="c2">效度检验给逐维度偏离值，而不是一个总分</div><div class="c3">「城市偏离 0.04，收入偏离 0.10」而不是「效度 0.87」</div></div>
+  </div>
+
+  <div class="tail">
+    每一行都可以被验证，也可以被反驳。<b>这正是这套系统与「做了一个演示」的区别。</b>
+  </div>
+
+</body>
+</html>

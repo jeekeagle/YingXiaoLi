@@ -1,0 +1,16 @@
+# 部署打包时排除（发布服务按 .npmignore/.gitignore 语义跳过）
+# 数据库目录：线上由 db:push + db:seed 在 /tmp/yxl-pgdata 重建，本地库不上传。
+# PGlite 数据目录绑定机器状态，跨机器复制会出现 WAL 与控制文件不一致。
+data/pgdata/
+data/pgdata.*/
+data/shots/
+data/audio/
+docs/deck-系统设计/_shots/
+.next/
+node_modules/
+
+# 本机密钥：LLM / TTS 的 API key 都在 .env.local 里，发布包会公开上传。
+# 线上要用模型时在发布平台的环境变量里配，不要把密钥打进包里。
+.env.local
+.env*.local
+.env

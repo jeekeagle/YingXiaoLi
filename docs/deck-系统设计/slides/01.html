@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>封面</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+  /* 封面：立母题——一条横贯的事实线。线下是代码算出的数字，线上是模型写出的话。 */
+  .mark { position: absolute; left: var(--pad); top: 150px; font-size: 22px; letter-spacing: 0.32em; color: var(--ink-3); }
+  .name { position: absolute; left: var(--pad); top: 206px; font-size: 150px; font-weight: 900; letter-spacing: 0.04em; line-height: 1; }
+  .sub { position: absolute; left: var(--pad); top: 392px; font-size: 40px; font-weight: 500; color: var(--ink-2); letter-spacing: 0.02em; }
+  .rule { position: absolute; left: var(--pad); top: 470px; width: 120px; height: 7px; background: var(--accent); }
+
+  /* ── 母题：事实线 ── */
+  .factline { position: absolute; left: 0; top: 742px; width: 1920px; height: 3px; background: var(--ink); }
+  .factline .tag { position: absolute; left: var(--pad); top: -40px; font-size: 21px; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; }
+
+  /* 线上：模型写出的话 */
+  .voice { position: absolute; top: 588px; font-size: 23px; color: var(--ink-2); line-height: 1.5; }
+  .voice .who { display: block; font-size: 18px; color: var(--ink-3); margin-bottom: 8px; letter-spacing: 0.06em; }
+  .voice::after { content: ''; position: absolute; left: 0; bottom: -22px; width: 2px; height: 20px; background: var(--line); }
+
+  /* 线下：代码算出的数字 */
+  .num { position: absolute; top: 782px; }
+  .num .v { font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -0.01em; }
+  .num .k { font-size: 19px; color: var(--ink-3); margin-top: 12px; letter-spacing: 0.06em; }
+  .num .tick { position: absolute; left: 0; top: -40px; width: 2px; height: 38px; background: var(--ink); }
+
+  .foot { position: absolute; left: var(--pad); bottom: 82px; font-size: 25px; color: var(--ink-2); line-height: 1.6; max-width: 1500px; }
+  .foot b { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="mark">智能体驱动的市场营销教学平台</div>
+  <div class="name">营小理</div>
+  <div class="sub">把一整片市场搬进课堂</div>
+  <div class="rule"></div>
+
+  <!-- 线上：语言由模型写 -->
+  <div class="voice" style="left: 110px; width: 400px;">
+    <span class="who">竞品产品经理</span>
+    你这个价格带守不住
+  </div>
+  <div class="voice" style="left: 610px; width: 420px;">
+    <span class="who">抽样消费者</span>
+    我想买，可这附近买不到
+  </div>
+  <div class="voice" style="left: 1130px; width: 460px;">
+    <span class="who">诊断教练</span>
+    这条归因指的是哪一类流失？
+  </div>
+
+  <div class="factline"><span class="tag">事实线 —— 所有智能体只能读这条线上已经确定的事实</span></div>
+
+  <!-- 线下：数字由代码算 -->
+  <div class="num" style="left: 110px;"><span class="tick"></span><div class="v">600</div><div class="k">数字消费者</div></div>
+  <div class="num" style="left: 420px;"><span class="tick"></span><div class="v">42.3%</div><div class="k">本轮转化率</div></div>
+  <div class="num" style="left: 760px;"><span class="tick"></span><div class="v">233</div><div class="k">渠道买不到</div></div>
+  <div class="num" style="left: 1090px;"><span class="tick"></span><div class="v">111</div><div class="k">主张不对路</div></div>
+  <div class="num" style="left: 1410px;"><span class="tick"></span><div class="v">16486</div><div class="k">本轮利润</div></div>
+
+  <div class="foot">
+    学生先做决定，平台用<b>确定性的规则</b>算出后果，再由智能体把后果解释给学生听。<br>
+    <b>数字由代码算，语言由模型写。</b>
+  </div>
+</body>
+</html>

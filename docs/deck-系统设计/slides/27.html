@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>零输入演示：把整堂课写成一条剧本</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .flow { position: absolute; left: var(--pad); top: 232px; width: 1700px; }
+  .flow .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 22px; }
+  .steps { display: flex; gap: 14px; margin-bottom: 26px; }
+  .s { flex: 1; border-top: 4px solid var(--line); padding-top: 14px; }
+  .s.on { border-top-color: var(--accent); }
+  .s .k { font-size: 18px; font-weight: 900; color: var(--ink-3); letter-spacing: 0.1em; margin-bottom: 10px; }
+  .s.on .k { color: var(--accent); }
+  .s .t { font-size: 21px; font-weight: 900; margin-bottom: 8px; line-height: 1.35; }
+  .s .d { font-size: 18px; color: var(--ink-2); line-height: 1.5; }
+  .s .n { font-size: 18px; color: var(--ink-3); margin-top: 8px; }
+
+  .two { display: flex; gap: 40px; }
+  .box { flex: 1; border: 2px solid var(--line); border-radius: 4px; padding: 22px 26px 24px; }
+  .box.on { border-color: var(--accent); background: var(--accent-wash); }
+  .box .t { font-size: 26px; font-weight: 900; margin-bottom: 12px; }
+  .box.on .t { color: var(--accent); }
+  .box .d { font-size: 20px; color: var(--ink-2); line-height: 1.6; margin-bottom: 14px; }
+  .box .d b { color: var(--ink); font-weight: 700; }
+  .box .l { font-size: 19px; color: var(--ink-2); line-height: 1.7; }
+  .box .l b { color: var(--ink); font-weight: 700; }
+
+  .tail { position: absolute; left: var(--pad); top: 918px; width: 1700px; font-size: 24px; color: var(--ink-2); line-height: 1.65; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">零输入演示：把整堂课写成一条剧本</div>
+  <div class="rule"></div>
+
+  <div class="flow">
+    <div class="hd">一条剧本，主持人唯一的操作是点「下一步」——六种步骤类型覆盖整堂课</div>
+    <div class="steps">
+      <div class="s on"><div class="k">开局</div><div class="t">建会话<br>登记第一幕介质</div><div class="d">按模式装配器排的阶段顺序进入第一幕</div><div class="n">约 5 秒</div></div>
+      <div class="s on"><div class="k">交接</div><div class="t">进入下一幕</div><div class="d">走与学生完全相同的交接逻辑</div><div class="n">约 3 秒</div></div>
+      <div class="s on"><div class="k">提交</div><div class="t">交一轮方案<br>并结算</div><div class="d">方案由剧本给定，照常走结算、照常调模型发声</div><div class="n">约 90 秒</div></div>
+      <div class="s on"><div class="k">教练</div><div class="t">预写一个<br>学生判断</div><div class="d">教练读的是事实，给出读对了还是读偏了</div><div class="n">约 60 秒</div></div>
+      <div class="s"><div class="k">讲解</div><div class="t">停在这里<br>不做动作</div><div class="d">留出时间让主持人讲此刻该看什么</div><div class="n">手动</div></div>
+      <div class="s"><div class="k">结束</div><div class="t">整堂课走完</div><div class="d">四轮结算、三次交接、两次教练问答</div><div class="n">—</div></div>
+    </div>
+
+    <div class="two">
+      <div class="box on">
+        <div class="t">三条规矩，剧本才不会变成摆拍</div>
+        <div class="d">演示的价值就在于<b>数字真的是算出来的</b>，所以：</div>
+        <div class="l">
+          一、剧本里的方案<b>必须是真实会被引擎结算的方案</b>，每一轮照常走结算、照常调模型发声。<br>
+          二、剧本<b>必须故意包含一个错误判断</b>——只演「做对了」是演不出来的。<br>
+          三、每一步都要写清<b>「这一步看什么」</b>。主持人不是系统，他需要知道此刻该讲什么。
+        </div>
+      </div>
+      <div class="box">
+        <div class="t">进度与会话解耦，避免演示自锁</div>
+        <div class="d">演示进度<b>不挂在会话上</b>，而是单独存一份配置。这解决了一个具体的现场问题：</div>
+        <div class="l">
+          如果进度跟着会话走，一旦中途出错要重来，<b>就得先删会话，而删会话又要走演示流程本身</b>——死锁。<br><br>
+          独立存储之后，重置是一行数据的事，<b>随时可以从第 1 步重新开始</b>，这也是现场演示最需要的能力。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tail">
+    演示时没人愿意替学生填表——一堂四幕的课要提交四轮方案、读诊断、写判断，真按学生的流程走，<b>主持人要在台上填二十多个字段，演示就变成了填表比赛。</b>
+  </div>
+
+
+</body>
+</html>

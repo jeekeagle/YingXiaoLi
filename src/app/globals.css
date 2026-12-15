@@ -1,0 +1,413 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   营小理 · 设计系统（收紧版 Soft UI）
+
+   演进说明：初版是典型新拟态——凸起阴影、按钮 hover 上浮 4px、卡片 hover 上浮 8px。
+   这套反馈在面向消费者的应用里是「可爱」，在教师每天要用几小时的工具里是干扰：
+   列表里二十张卡片各自会跳，视觉噪音直接盖过数据本身。
+
+   现在的取舍：
+     保留  柔和圆角、靛蓝主色、低饱和语义色——这些是品牌识别
+     收紧  阴影改为「细边框 + 极淡阴影」，去掉浮起感
+     去掉  hover 上浮、active 内凹阴影这类拟物反馈，改为颜色与边框变化
+
+   原则：界面应该安静。动效只用来解释「发生了什么」，不用来表演。
+   ========================================================================== */
+
+@layer base {
+  :root {
+    /* —— 核心色 —— */
+    --soft-primary: #4f46e5;        /* indigo-600 主色（比初版深一档，白字对比度达标） */
+    --soft-primary-deep: #4338ca;   /* indigo-700 深色态 */
+    --soft-primary-soft: #eef2ff;   /* indigo-50 浅底 */
+    --soft-surface: #ffffff;        /* 卡片表面 */
+    --soft-bg: #f8fafc;             /* slate-50 页面底 */
+    --soft-muted: #f1f5f9;          /* slate-100 次级表面 */
+    --soft-line: #e2e8f0;           /* slate-200 分隔线与描边 */
+
+    /* —— 文字 —— */
+    --soft-heading: #0f172a;        /* slate-900 标题（比初版 gray-800 更实） */
+    --soft-body: #475569;           /* slate-600 正文 */
+    --soft-subtle: #94a3b8;         /* slate-400 弱化 */
+
+    /* —— 语义色 —— */
+    --soft-accent-2: #059669;       /* emerald-600 成功 */
+    --soft-accent-3: #d97706;       /* amber-600 提醒 */
+    --soft-danger: #dc2626;         /* red-600 危险 */
+    --soft-danger-soft: #fef2f2;    /* red-50 危险底 */
+
+    /* —— 阴影：极淡，只用来分层，不用来造体积 —— */
+    --soft-shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+    --soft-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.06), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+    --soft-shadow-lg: 0 4px 12px -2px rgba(15, 23, 42, 0.06), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+    --soft-shadow-xl: 0 12px 28px -8px rgba(15, 23, 42, 0.12), 0 4px 10px -4px rgba(15, 23, 42, 0.06);
+
+    /* —— 圆角：保留柔和，但收一档 —— */
+    --soft-radius: 0.625rem;        /* 10px 控件 */
+    --soft-radius-lg: 0.875rem;     /* 14px 卡片 */
+    --soft-radius-xl: 1.25rem;      /* 20px 大面板 */
+
+    /* —— 版式 —— */
+    --soft-sidebar-w: 16rem;        /* 侧栏宽度，全站统一 */
+
+    /* —— 动效：更快，不抢戏 —— */
+    --soft-ease: cubic-bezier(0.2, 0, 0, 1);
+    --soft-duration: 150ms;
+  }
+
+  body {
+    background-color: var(--soft-bg);
+    color: var(--soft-body);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+      "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--soft-heading);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ==========================================================================
+   组件
+   ========================================================================== */
+
+/* —— 卡片：靠边框分层，不靠阴影 —— */
+.soft-card {
+  background: var(--soft-surface);
+  border: 1px solid var(--soft-line);
+  border-radius: var(--soft-radius-lg);
+  box-shadow: var(--soft-shadow-sm);
+  transition: border-color var(--soft-duration) var(--soft-ease),
+              box-shadow var(--soft-duration) var(--soft-ease);
+}
+/* 可点击的卡片：只加深边框与阴影，不移动位置 */
+.soft-card-hover:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--soft-shadow-lg);
+}
+
+/* —— 按钮 —— */
+.soft-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--soft-radius);
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: background-color var(--soft-duration) var(--soft-ease),
+              border-color var(--soft-duration) var(--soft-ease),
+              color var(--soft-duration) var(--soft-ease),
+              box-shadow var(--soft-duration) var(--soft-ease);
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.soft-btn:focus-visible {
+  outline: 2px solid var(--soft-primary);
+  outline-offset: 2px;
+}
+.soft-btn-primary {
+  background: var(--soft-primary);
+  color: #fff;
+  box-shadow: var(--soft-shadow-sm);
+}
+.soft-btn-primary:hover:not(:disabled) {
+  background: var(--soft-primary-deep);
+}
+.soft-btn-primary:active:not(:disabled) {
+  background: #3730a3;
+}
+.soft-btn-secondary {
+  background: var(--soft-surface);
+  color: var(--soft-heading);
+  border-color: var(--soft-line);
+  box-shadow: var(--soft-shadow-sm);
+}
+.soft-btn-secondary:hover:not(:disabled) {
+  background: var(--soft-muted);
+  border-color: #cbd5e1;
+}
+.soft-btn-ghost {
+  background: transparent;
+  color: var(--soft-body);
+}
+.soft-btn-ghost:hover:not(:disabled) {
+  background: var(--soft-muted);
+  color: var(--soft-heading);
+}
+.soft-btn-danger {
+  background: var(--soft-danger);
+  color: #fff;
+}
+.soft-btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+.soft-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* —— 输入框：有明确边框，聚焦时 ring —— */
+.soft-input {
+  width: 100%;
+  background: var(--soft-surface);
+  border: 1px solid var(--soft-line);
+  border-radius: var(--soft-radius);
+  color: var(--soft-heading);
+  font-size: 0.875rem;
+  transition: border-color var(--soft-duration) var(--soft-ease),
+              box-shadow var(--soft-duration) var(--soft-ease);
+}
+.soft-input::placeholder {
+  color: var(--soft-subtle);
+}
+.soft-input:hover:not(:disabled) {
+  border-color: #cbd5e1;
+}
+.soft-input:focus {
+  outline: none;
+  border-color: var(--soft-primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+.soft-input:disabled {
+  background: var(--soft-muted);
+  color: var(--soft-subtle);
+  cursor: not-allowed;
+}
+
+/* —— 图标底：方形圆角，不再是圆形「糖果」—— */
+.soft-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--soft-radius);
+  background: var(--soft-primary-soft);
+  color: var(--soft-primary);
+}
+
+/* —— 徽标 —— */
+.soft-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: var(--soft-muted);
+  color: var(--soft-body);
+}
+
+/* —— 危险提示 —— */
+.soft-danger {
+  background: var(--soft-danger-soft);
+  color: var(--soft-danger);
+  border: 1px solid #fecaca;
+}
+
+/* —— 分隔线 —— */
+.soft-divider {
+  border: 0;
+  border-top: 1px solid var(--soft-line);
+}
+
+/* ==========================================================================
+   应用外壳（左侧栏布局）
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+.app-sidebar {
+  width: var(--soft-sidebar-w);
+  flex-shrink: 0;
+  background: var(--soft-surface);
+  border-right: 1px solid var(--soft-line);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* 内容区统一宽度与留白——重构前四种宽度并存（7xl/6xl/5xl/无） */
+.app-content {
+  width: 100%;
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1.75rem 2rem 3rem;
+}
+
+/* —— 侧栏导航项 —— */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.4375rem 0.625rem;
+  border-radius: var(--soft-radius);
+  font-size: 0.875rem;
+  color: var(--soft-body);
+  transition: background-color var(--soft-duration) var(--soft-ease),
+              color var(--soft-duration) var(--soft-ease);
+}
+.nav-item:hover {
+  background: var(--soft-muted);
+  color: var(--soft-heading);
+}
+.nav-item-active {
+  background: var(--soft-primary-soft);
+  color: var(--soft-primary);
+  font-weight: 500;
+}
+
+/* —— 入场动画：只给首屏主内容用一次 —— */
+@keyframes soft-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.soft-fade-in {
+  animation: soft-fade-in 200ms var(--soft-ease) both;
+}
+
+/* —— 滚动条 —— */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+
+/* —— 无障碍 —— */
+@media (prefers-reduced-motion: reduce) {
+  .soft-card, .soft-btn, .soft-input, .soft-fade-in, .nav-item {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   落地页（首页）
+
+   这一页的目的与工作台相反：工作台要安静，首页要立得住。
+   但「立得住」不等于加大颜色、加阴影、加三张并排卡片——那正是所有 SaaS
+   落地页长得一样的原因。
+
+   这里靠的是尺度差：
+     11px 等宽标签  ↔  68px 极细标题
+     4px 的细线     ↔  120px 的段落留白
+   一页之内只有一处强调色（靛蓝），其余全是墨与纸。
+
+   底色 #fbfaf8 不是纯白：纯白在多数笔记本屏幕上偏冷，
+   而这一页的基调是「纸」，微暖一档就读得出区别。
+   ========================================================================== */
+
+/* 必须放进 @layer components。
+   Tailwind v4 把 utilities 放在独立的 cascade layer 里，而**未分层**的普通规则
+   优先级高于任何 layer —— 这些类如果裸写在顶层，页面里所有
+   `text-[13px]`、`leading-[1.9]`、`text-[#6b7078]` 都会被这里的字号、行高、颜色压掉，
+   而且不报错：看上去「样式没生效」，实际是层叠顺序错了。 */
+@layer components {
+
+@keyframes lp-ledger-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+
+.lp {
+  background: #fbfaf8;
+  color: #16181d;
+}
+
+/* 元信息：编号、栏目名、图注旁的数字，全走这一档等宽 */
+.lp-mono {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  /* 0.22em 是给英文大写用的；中文被拉到这个间距就成了「营 小 理」，
+     散得认不出是一个词。0.13em 是两种文字都还站得住的折中。 */
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  /* 11px 的字要过 4.5:1。原来的 #8a8f98 只有 3.2:1——
+     在纸底上「看得见」，但对低视力的人等于没写。 */
+  color: #6e737b;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 大标题：中文在 font-weight 300 时比 500 更「贵」——
+   笔画细下来，同样字号占的视觉重量反而更稳。 */
+.lp-display {
+  font-weight: 300;
+  letter-spacing: -0.022em;
+  line-height: 1.1;
+  color: #101317;
+  text-wrap: balance;
+}
+
+/* 正文：行高 1.95。中文正文低于 1.8 就会挤，
+   而这一页的呼吸感主要来自行距，不是来自字号。 */
+.lp-body {
+  font-size: 0.9375rem;
+  line-height: 1.95;
+  color: #4a4f57;
+  text-wrap: pretty;
+}
+
+/* 细线：比页面底再深三档。太浅的线在白底屏幕上根本看不见，
+   「分隔」这件事就白做了。 */
+.lp-rule {
+  border-color: #ddd8cf;
+}
+
+/* 章节编号：全页唯一的强调色，只用在这 4 个字符上 */
+.lp-index {
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.18em;
+  color: #4f46e5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 账本点阵：整块淡入一次，只为说明「这是一份结算记录」。
+   不给单个点上动画——600 个点各自动起来就不是数据，是烟花。 */
+.lp-ledger {
+  animation: lp-ledger-in 640ms var(--soft-ease) both;
+}
+
+/* 切换策略时整块淡入。比逐点过渡短一档（420ms）：
+   点击是用户主动发起的，等待感比首屏淡入更明显，动画长了会显得迟钝。
+   只做透明度不做位移——点阵若滑入，读者会误以为点也在移动。 */
+@keyframes lp-ledger-swap {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lp-ledger-swap {
+  animation: lp-ledger-swap 420ms var(--soft-ease) both;
+}
+
+/* 切换按钮里的一句话说明：换策略时需要立刻读到的文案，
+   不做动画——它若跟着淡入，用户会以为那一行还没加载完。 */
+} /* @layer components */
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-ledger { animation: none !important; }
+  .lp-ledger-swap { animation: none !important; }
+}

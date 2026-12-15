@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>两个结算引擎并列，不是改写</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .duo { position: absolute; left: var(--pad); top: 240px; width: 1700px; display: flex; gap: 50px; }
+  .eng { flex: 1; }
+  .eng .hd { display: flex; align-items: baseline; gap: 18px; padding-bottom: 22px; border-bottom: 3px solid var(--ink); margin-bottom: 26px; }
+  .eng.on .hd { border-bottom-color: var(--accent); }
+  .eng .hd .n { font-size: 36px; font-weight: 900; }
+  .eng.on .hd .n { color: var(--accent); }
+  .eng .hd .q { font-size: 23px; color: var(--ink-3); }
+  .eng .ask { font-size: 25px; color: var(--ink-2); line-height: 1.65; margin-bottom: 26px; }
+  .eng .ask b { color: var(--ink); font-weight: 700; }
+  .eng .out { background: var(--accent-wash); border-radius: 4px; padding: 22px 24px 24px; margin-bottom: 24px; }
+  .eng .out .k { font-size: 20px; letter-spacing: 0.12em; color: var(--ink-3); margin-bottom: 14px; }
+  .eng .out .v { font-size: 23px; color: var(--ink-2); line-height: 1.7; }
+  .eng .out .v b { color: var(--ink); font-weight: 700; }
+  .eng .used { font-size: 22px; color: var(--ink-2); line-height: 1.65; }
+  .eng .used .k { display: block; font-size: 20px; letter-spacing: 0.12em; color: var(--ink-3); margin-bottom: 10px; }
+  .why { position: absolute; left: var(--pad); top: 744px; width: 1700px; border-left: 6px solid var(--accent); padding: 6px 0 6px 30px; }
+  .why .t { font-size: 28px; font-weight: 900; margin-bottom: 16px; }
+  .why .d { font-size: 24px; color: var(--ink-2); line-height: 1.7; }
+  .why .d b { color: var(--ink); font-weight: 700; }
+  .tail { position: absolute; left: var(--pad); top: 906px; width: 1700px; font-size: 24px; color: var(--ink-2); line-height: 1.65; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">两个结算引擎并列，不是改写</div>
+  <div class="rule"></div>
+
+  <div class="duo">
+    <div class="eng">
+      <div class="hd"><div class="n">定价引擎</div><div class="q">回答「有多少人买」</div></div>
+      <div class="ask">输出<b>二元结果</b>加转化率加利润。只有买或没买，<b>没有流失归因</b>——这恰恰是它要教的东西。</div>
+      <div class="out"><div class="k">输出</div><div class="v">转化率 <b>78.6%</b>　销量 <b>1572</b>　收入 <b>157200</b>　利润 <b>8292</b></div></div>
+      <div class="used"><span class="k">用在哪里</span>定价决策实验、案例三涨价与流失</div>
+    </div>
+    <div class="eng on">
+      <div class="hd"><div class="n">营销方案引擎</div><div class="q">回答「每个人为什么选了这个」</div></div>
+      <div class="ask">输出<b>三向选择</b>加<b>七类流失归因</b>加分群流向。每个人为什么没买，都逐条交还课堂。</div>
+      <div class="out"><div class="k">输出</div><div class="v">买我 <b>254</b>　买竞品 <b>114</b>　都不买 <b>232</b><br>归因：渠道买不到 <b>233</b>、主张不对路 <b>111</b>、本来就不需要 <b>2</b></div></div>
+      <div class="used"><span class="k">用在哪里</span>营销方案实验、案例一茶饮新品、案例二便利店自有品牌</div>
+    </div>
+  </div>
+
+  <div class="why">
+    <div class="t">为什么是两个引擎并列，而不是一个引擎加配置开关</div>
+    <div class="d">两个引擎问的问题本质不同：定价问「有多少人买」，营销方案问「每个人为什么选了这个」。强行共用一套骨架会让两边都别扭。<b>宁可有两份清晰的代码，不要一份拧巴的抽象。</b>它们共用的是同一批人群与同一套事实清单机制，不是同一个骨架。</div>
+  </div>
+
+  <div class="tail">
+    两个引擎都是<b>纯函数</b>：输入决策加市场参数加人群，输出结算结果。不查库、不调模型、不依赖时间。所以同一个方案重放一遍，数字一模一样。
+  </div>
+
+
+</body>
+</html>

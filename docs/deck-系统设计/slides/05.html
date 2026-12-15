@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>三条原则</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .cards { position: absolute; left: var(--pad); top: 250px; width: 1700px; display: flex; gap: 44px; }
+  .card { flex: 1; border-top: 6px solid var(--ink); padding-top: 34px; }
+  .card.on { border-top-color: var(--accent); }
+  .card .seal { width: 72px; height: 72px; border: 3px solid var(--ink); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; margin-bottom: 28px; }
+  .card.on .seal { border-color: var(--accent); color: var(--accent); }
+  .card .h { font-size: 38px; font-weight: 900; line-height: 1.35; margin-bottom: 26px; }
+  .card.on .h { color: var(--accent); }
+  .card .p { font-size: 25px; color: var(--ink-2); line-height: 1.75; margin-bottom: 26px; }
+  .card .p b { color: var(--ink); font-weight: 700; }
+  .card .impl { font-size: 22px; color: var(--ink-3); line-height: 1.65; padding-top: 22px; border-top: 1px solid var(--line-soft); }
+  .card .impl b { color: var(--ink-2); font-weight: 700; }
+  .tail { position: absolute; left: var(--pad); top: 878px; width: 1700px; font-size: 25px; color: var(--ink-2); line-height: 1.7; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">三条不可让渡的原则</div>
+  <div class="rule"></div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="seal">壹</div>
+      <div class="h">经验先于概念</div>
+      <div class="p">平台里所有理论的出场时机都在<b>结算之后</b>，不在之前。理论智能体不能新增数字，只能给已发生的数字配解释。</div>
+      <div class="impl"><b>落地方式</b>　理论浮现只在每一轮提交的最后一步被调用，输入是已经算出来的结果，不是学生的决策。</div>
+    </div>
+    <div class="card on">
+      <div class="seal">贰</div>
+      <div class="h">结果不可商量</div>
+      <div class="p">后果由确定性引擎算出，不经过模型。同一组决策加同一个种子，等于同一个结果，课堂上<b>可复现、可对比、可复盘</b>。</div>
+      <div class="impl"><b>落地方式</b>　结算结果被拼成一份事实清单，之后所有智能体只能读这份清单，没有一个智能体被允许自己算账。</div>
+    </div>
+    <div class="card">
+      <div class="seal">叁</div>
+      <div class="h">课由教师编</div>
+      <div class="p">平台不预设「标准的一堂课」。智能体、角色、人群、介质、风格都是资产，模式只是把它们<b>按阶段排开</b>。</div>
+      <div class="impl"><b>落地方式</b>　一堂课的全部教学设计都落在阶段数组里，平台不写任何教学内容。内置的七个模式只是示例，不是规定。</div>
+    </div>
+  </div>
+
+  <div class="tail">
+    这三条原则是所有模块设计的判据。<b>任何设计只要违反其中一条，就不该做。</b>第三条的边界很清楚：数字由代码算，语言由模型写——<br>
+    违反它的代价是致命的：一旦结果可以商量，学生的决策就失去意义，教学退化为「猜模型想听什么」。
+  </div>
+
+</body>
+</html>

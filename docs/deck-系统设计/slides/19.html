@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>模式装配：一堂课就是一个阶段数组</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .axis { position: absolute; left: var(--pad); top: 240px; width: 1700px; }
+  .axis .ln { position: absolute; left: 0; top: 78px; width: 1700px; height: 3px; background: var(--line); }
+  .axis .ln i { position: absolute; left: 0; top: 0; height: 3px; background: var(--accent); }
+  .stages { display: flex; gap: 20px; position: relative; }
+  .sg { flex: 1; }
+  .sg .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--line); margin: 67px 0 22px; }
+  .sg.on .dot { background: var(--accent); }
+  .sg .n { font-size: 21px; font-weight: 900; color: var(--ink-3); letter-spacing: 0.08em; margin-bottom: 10px; }
+  .sg.on .n { color: var(--accent); }
+  .sg .t { font-size: 27px; font-weight: 900; margin-bottom: 14px; }
+  .sg .d { font-size: 20px; color: var(--ink-2); line-height: 1.6; margin-bottom: 16px; }
+  .sg .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sg .tags span { font-size: 18px; background: var(--accent-wash); color: var(--accent); border-radius: 3px; padding: 5px 10px; font-weight: 700; }
+  .sg .tags span.g { background: var(--line-soft); color: var(--ink-2); }
+
+  .spec { position: absolute; left: var(--pad); top: 590px; width: 1700px; display: flex; gap: 26px; }
+  .spec .c { flex: 1; border: 2px solid var(--line); border-radius: 4px; padding: 22px 24px 24px; }
+  .spec .c.on { border-color: var(--accent); background: var(--accent-wash); }
+  .spec .c .k { font-size: 19px; letter-spacing: 0.12em; color: var(--ink-3); margin-bottom: 12px; }
+  .spec .c .t { font-size: 25px; font-weight: 900; margin-bottom: 12px; }
+  .spec .c.on .t { color: var(--accent); }
+  .spec .c .d { font-size: 20px; color: var(--ink-2); line-height: 1.6; }
+  .spec .c .d b { color: var(--ink); font-weight: 700; }
+
+  .tail { position: absolute; left: var(--pad); top: 890px; width: 1700px; font-size: 24px; color: var(--ink-2); line-height: 1.65; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">模式装配：一堂课就是一个阶段数组</div>
+  <div class="rule"></div>
+
+  <div class="axis">
+    <div class="ln"><i style="width: 100%"></i></div>
+    <div class="stages">
+      <div class="sg on"><div class="dot"></div><div class="n">第一幕</div><div class="t">情境与约束</div><div class="d">先读清这是一个已经存在的市场，你要决定什么、不能决定什么。</div><div class="tags"><span>教学简报</span></div></div>
+      <div class="sg on"><div class="dot"></div><div class="n">第二幕</div><div class="t">四轮方案</div><div class="d">每轮交出一整套方案，提交后数字人各自做选择，再看没买的人去了哪里。</div><div class="tags"><span>人群发声</span><span>决策速查卡</span><span class="g">结算引擎</span></div></div>
+      <div class="sg on"><div class="dot"></div><div class="n">第三幕</div><div class="t">归因诊断</div><div class="d">把最关键的一轮拿出来，说清流失原因是什么、下一轮改了什么、结果变没变。</div><div class="tags"><span>诊断教练</span><span>问题链课件</span></div></div>
+      <div class="sg on"><div class="dot"></div><div class="n">第四幕</div><div class="t">复盘与迁移</div><div class="d">四轮方案并排看：哪一轮诊断读对了、哪一轮照着错的诊断改了方案。最后回答换一个品类还成立吗。</div><div class="tags"><span>理论解释者</span></div></div>
+    </div>
+  </div>
+
+  <div class="spec">
+    <div class="c"><div class="k">阶段声明什么</div><div class="t">能力与资产，全部是引用</div><div class="d">每个阶段挂<b>介质、角色、智能体、人群</b>四类引用。平台不写教学内容，只写「这一幕谁上场」。</div></div>
+    <div class="c on"><div class="k">交接方式</div><div class="t">谁决定往下走</div><div class="d">三种：<b>学生决定</b>（点下一阶段才走）、<b>自动进入</b>（产出齐了就走）、<b>教师放行</b>（全班一起走）。</div></div>
+    <div class="c"><div class="k">呈现形态</div><div class="t">这一幕长什么样</div><div class="d">五种：对话、评审团、对照、清单、操作台。<b>同一套资产，换一种呈现就是另一种课。</b></div></div>
+    <div class="c"><div class="k">编排体检</div><div class="t">坏编排在开课前就被拦下</div><div class="d">引用不存在的资产、阶段缺标识、重复标识判为<b>跑不起来</b>；没人说话、带世界却没人群判为<b>能跑但教不好</b>。</div></div>
+  </div>
+
+  <div class="tail">
+    一堂课的全部教学设计落在<b>一个阶段数组</b>里。教师改的是这个数组，平台一个字的代码都不改——<b>这是「换资产就是换课」的全部含义。</b>
+  </div>
+
+
+</body>
+</html>

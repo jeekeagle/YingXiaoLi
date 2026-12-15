@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>案例三：只有转化率，没有归因</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .chart { position: absolute; left: var(--pad); top: 236px; width: 1050px; }
+  .chart .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 18px; }
+  .plot { position: relative; height: 400px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  .gridl { position: absolute; left: 0; width: 100%; border-top: 1px dashed var(--line-soft); }
+  .gl { position: absolute; left: -72px; width: 62px; text-align: right; font-size: 18px; color: var(--ink-3); }
+  .zero { position: absolute; left: 0; width: 100%; border-top: 2px solid var(--ink-3); }
+  .zerol { position: absolute; left: -72px; width: 62px; text-align: right; font-size: 18px; color: var(--ink-2); font-weight: 700; }
+  .pts { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .seg { position: absolute; height: 5px; background: var(--accent); transform-origin: left center; }
+  .pt { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); margin: -9px 0 0 -9px; }
+  .pt .lab { position: absolute; left: -30px; top: -40px; width: 78px; text-align: center; font-size: 20px; font-weight: 900; color: var(--accent); }
+  .pt .cap { position: absolute; left: -46px; top: 24px; width: 110px; text-align: center; font-size: 18px; color: var(--ink-2); line-height: 1.35; }
+  .pt .cap.up { top: -84px; }
+  .pt .lab.up { top: 12px; }
+  .xax { display: flex; margin-top: 14px; }
+  .xax div { flex: 1; text-align: center; font-size: 20px; font-weight: 700; color: var(--ink-2); }
+
+  .side { position: absolute; left: 1210px; top: 236px; width: 600px; }
+  .side .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 18px; }
+  .rd { border-top: 1px solid var(--line); padding: 16px 0 18px; }
+  .rd:last-of-type { border-bottom: 1px solid var(--line); }
+  .rd .t { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .rd .t .n { font-size: 22px; font-weight: 900; }
+  .rd .t .v { font-size: 22px; font-weight: 900; }
+  .rd .t .v.neg { color: var(--ink-3); }
+  .rd .t .v.pos { color: var(--accent); }
+  .rd .d { font-size: 20px; color: var(--ink-2); line-height: 1.55; }
+  .rd .d b { color: var(--ink); font-weight: 700; }
+  .rd .g { font-size: 18px; color: var(--ink-3); margin-top: 8px; }
+
+  .tail { position: absolute; left: var(--pad); top: 884px; width: 1700px; font-size: 24px; color: var(--ink-2); line-height: 1.65; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">案例三：只有转化率，没有归因</div>
+  <div class="rule"></div>
+
+  <div class="chart">
+    <div class="hd">利润曲线（实测值，5 个随机种子取均值）</div>
+    <div class="plot">
+      <div class="gridl" style="bottom: 400px"></div>
+      <div class="gl" style="bottom: 390px">16,000</div>
+      <div class="gridl" style="bottom: 264px"></div>
+      <div class="gl" style="bottom: 254px">10,560</div>
+      <div class="gridl" style="bottom: 132px"></div>
+      <div class="gl" style="bottom: 122px">5,280</div>
+      <div class="gridl" style="bottom: 0px"></div>
+      <div class="gl" style="bottom: -10px">0</div>
+      <div class="pts">
+        <div class="seg" style="left: 84px; bottom: 207px; width: 316px; transform: rotate(-21.61deg)"></div>
+        <div class="seg" style="left: 378px; bottom: 324px; width: 373px; transform: rotate(38.06deg)"></div>
+        <div class="seg" style="left: 672px; bottom: 94px; width: 389px; transform: rotate(-40.95deg)"></div>
+        <div class="pt" style="left: 84px; bottom: 207px"><div class="lab">8,292</div><div class="cap">不涨价
+定价 100</div></div>
+        <div class="pt" style="left: 378px; bottom: 324px"><div class="lab">12,950</div><div class="cap">小涨
+定价 110</div></div>
+        <div class="pt" style="left: 672px; bottom: 94px"><div class="lab up">3,743</div><div class="cap up">涨过头
+定价 160</div></div>
+        <div class="pt" style="left: 966px; bottom: 349px"><div class="lab">13,949</div><div class="cap">回到最优
+定价 120</div></div>
+      </div>
+    </div>
+    <div class="xax" style="position: relative; height: 30px">
+      <div style="position: absolute; left: 84px; width: 160px; margin-left: -80px; text-align: center">第 1 轮</div>
+      <div style="position: absolute; left: 378px; width: 160px; margin-left: -80px; text-align: center">第 2 轮</div>
+      <div style="position: absolute; left: 672px; width: 160px; margin-left: -80px; text-align: center">第 3 轮</div>
+      <div style="position: absolute; left: 966px; width: 160px; margin-left: -80px; text-align: center">第 4 轮</div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="hd">每一轮只有两个数</div>
+    <div class="rd"><div class="t"><div class="n">第 1 轮 · 定价 100</div><div class="v pos">8,292</div></div><div class="d">不涨价。毛利率被成本涨了 12% 吃掉大半。</div><div class="g">转化 78.6%</div></div>
+    <div class="rd"><div class="t"><div class="n">第 2 轮 · 定价 110</div><div class="v pos">12,950</div></div><div class="d">小涨 10%。转化掉了 20 个点，利润反而更高。</div><div class="g">转化 58.8%</div></div>
+    <div class="rd"><div class="t"><div class="n">第 3 轮 · 定价 160</div><div class="v pos">3,743</div></div><div class="d">涨过头。<b>利润掉回原点以下</b>——比不涨价还低。</div><div class="g">转化 15.2%</div></div>
+    <div class="rd"><div class="t"><div class="n">第 4 轮 · 定价 120</div><div class="v pos">13,949</div></div><div class="d">回到实测最优。理论最优是用与结算<b>完全相同的公式</b>求的上界。</div><div class="g">转化 44.7%</div></div>
+  </div>
+
+  <div class="tail">
+    这堂课的价值恰恰在于它<b>少给了一样东西</b>：只有转化率，没有流失归因。四轮连起来是一条完整的需求曲线，而第 3 轮的崩盘<b>没有任何原因可查</b>——学生必须自己判断缺了什么。
+  </div>
+
+
+</body>
+</html>

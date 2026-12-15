@@ -1,0 +1,12 @@
+node_modules/
+.next/
+data/pgdata/
+data/*.pgdata/
+data/audio/
+.env.local
+*.tsbuildinfo
+# 发布与构建缓存（体积过大，线上由平台数据库重建）
+.next-platform-build/
+data/shots/
+docs/deck-系统设计/_shots/
+_verify*.mjs

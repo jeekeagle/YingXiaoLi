@@ -1,0 +1,37 @@
+/* 营小理 · 系统设计 — 设计 token（全讲唯一强调色，白底） */
+:root {
+  --accent: #0E5A5E;
+  --accent-wash: color-mix(in srgb, #0E5A5E 8%, #fff);
+  --accent-wash-2: color-mix(in srgb, #0E5A5E 14%, #fff);
+  --ink: #15171b;            /* 正文墨色 */
+  --ink-2: #3c4046;
+  --ink-3: #85898f;           /* 次级注记 */
+  --line: #d9dcdf;            /* 主结构线 */
+  --line-soft: #e9ebed;       /* 弱分隔线 */
+  --paper: #ffffff;           /* 白底，禁止深色/花色背景 */
+  --font-main: "Noto Sans SC", "Microsoft YaHei", sans-serif;
+
+  /* 排版阶梯（全讲统一） */
+  --fs-judge: 78px;   /* 判词 / 封面大字 */
+  --fs-title: 46px;   /* 栏目标题 */
+  --fs-sub: 32px;     /* 小节标题 */
+  --fs-body: 25px;    /* 正文 */
+  --fs-note: 21px;    /* 注记 */
+  --fs-min: 18px;     /* 硬下限（>16px） */
+
+  --pad: 110px;       /* 页边距 */
+}
+
+body { background: var(--paper); color: var(--ink); font-family: var(--font-main); }
+
+/* ── 通用页面骨架 ── */
+body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; position: relative; }
+.course { position: absolute; right: 64px; top: 44px; font-size: 20px; letter-spacing: 0.14em; color: var(--ink-3); }
+
+.title { position: absolute; left: var(--pad); top: 96px; font-size: var(--fs-title); font-weight: 900; letter-spacing: 0.01em; line-height: 1.2; }
+.title .thin { font-weight: 400; color: var(--ink-3); }
+.rule { position: absolute; left: var(--pad); top: 176px; width: 84px; height: 6px; background: var(--accent); }
+.lead { position: absolute; left: var(--pad); top: 206px; font-size: var(--fs-body); color: var(--ink-2); line-height: 1.55; }
+
+/* 中文不用斜体 */
+em, i { font-style: normal; }

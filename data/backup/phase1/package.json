@@ -1,0 +1,60 @@
+{
+  "name": "yingxiaoli",
+  "version": "1.0.0",
+  "private": true,
+  "description": "营小理 · 智能体驱动的市场营销教学平台",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:push": "tsx scripts/db-push.ts",
+    "db:seed": "tsx scripts/db-seed.ts",
+    "db:verify": "tsx scripts/verify-data.ts",
+    "db:doctor": "tsx scripts/db-doctor.ts",
+    "model:setup": "tsx scripts/configure-model.ts",
+    "model:failover": "tsx scripts/verify-failover.ts",
+    "medium:try": "tsx scripts/try-medium.ts",
+    "ts-check": "tsc --noEmit",
+    "test": "tsx --test scripts/runtime.test.ts scripts/pricing.test.ts scripts/experiment.test.ts scripts/campaign.test.ts scripts/medium.test.ts scripts/crowd.test.ts scripts/evaluate.test.ts scripts/casereview.test.ts scripts/assembler.test.ts scripts/settings.test.ts scripts/tenant.test.ts scripts/lesson-prep.test.ts scripts/classroom-board.test.ts scripts/course-summary.test.ts",
+    "smoke:agents": "tsx scripts/smoke-agents.ts",
+    "smoke:modes": "tsx scripts/smoke-modes.ts",
+    "smoke:campaign": "tsx scripts/smoke-campaign.ts",
+    "e2e:demo": "tsx scripts/e2e-demo.ts",
+    "smoke:platform": "tsx scripts/smoke-platform.ts",
+    "demo:media": "tsx scripts/generate-demo-media.ts",
+    "demo:media:force": "tsx scripts/generate-demo-media.ts --force",
+    "prep:builtin": "tsx scripts/prep-builtin.ts",
+    "prep:verify": "tsx scripts/prep-verify.ts",
+    "start:deploy": "tsx scripts/start-deploy.ts",
+    "prep:export": "tsx scripts/prep-export.ts"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
+    "@types/qrcode": "^1.5.6",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.90.0",
+    "next": "^16.5.1",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7",
+    "tsx": "^4.23.15",
+    "tailwindcss": "^4.3.5",
+    "@tailwindcss/postcss": "^4.3.5",
+    "postcss": "^8.5.35",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "playwright-core": "^1.66.0"
+  },
+  "optionalDependencies": {
+    "pg": "^8.23.1"
+  }
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>一句话定位</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .judge { position: absolute; left: var(--pad); top: 138px; width: 1700px; font-size: 44px; font-weight: 900; line-height: 1.52; }
+  .judge .hl { color: var(--accent); }
+  .split { position: absolute; left: var(--pad); top: 452px; width: 1700px; display: flex; }
+  .side { flex: 1; padding: 0 44px; }
+  .side:first-child { padding-left: 0; border-right: 2px solid var(--line); }
+  .side:last-child { padding-right: 0; }
+  .cap { font-size: 21px; letter-spacing: 0.18em; color: var(--ink-3); margin-bottom: 24px; }
+  .big { font-size: 38px; font-weight: 900; line-height: 1.42; margin-bottom: 28px; }
+  .side:last-child .big { color: var(--accent); }
+  .txt { font-size: 25px; color: var(--ink-2); line-height: 1.75; }
+  .divider { position: absolute; left: var(--pad); top: 836px; width: 1700px; height: 2px; background: var(--line-soft); }
+  .note { position: absolute; left: var(--pad); top: 870px; width: 1700px; font-size: 25px; color: var(--ink-2); line-height: 1.7; }
+  .note b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="judge">
+    面向全国普通高校市场营销专业的<span class="hl">多租户教学平台</span>。<br>
+    它把一整片市场搬进课堂：学生先做决策，平台用确定性的规则算出后果，再由智能体把后果解释给学生听。
+  </div>
+
+  <div class="split">
+    <div class="side">
+      <div class="cap">平台提供能力</div>
+      <div class="big">介质供给 · 角色扮演<br>人群模拟 · 后果结算</div>
+      <div class="txt">四种可配置的能力，加一套装配器。<br>能力可以单独开关，也可以按阶段编排进任何一堂课。</div>
+    </div>
+    <div class="side">
+      <div class="cap">教师决定怎样教</div>
+      <div class="big">排成什么顺序 · 挂哪些资产<br>给什么市场刻度</div>
+      <div class="txt">平台本身不绑定任何一种教学方法。<br>课的形态由教师决定，不由平台决定。</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="note">
+    这条分工线贯穿整个系统：<b>平台提供能力，教师决定怎样教</b>。两者在一份叫做「模式」的教学资产上交接——<br>
+    造课的人编排模式，用课的人把模式布置给班级。
+  </div>
+
+</body>
+</html>

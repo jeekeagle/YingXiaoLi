@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>为什么必须三选一，而不是「买或不买」</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .cmp { position: absolute; left: var(--pad); top: 240px; width: 1700px; display: flex; gap: 50px; }
+  .col { flex: 1; }
+  .col .hd { font-size: 34px; font-weight: 900; padding-bottom: 20px; border-bottom: 3px solid var(--line); margin-bottom: 28px; }
+  .col.on .hd { border-bottom-color: var(--accent); color: var(--accent); }
+  .col .big { font-size: 76px; font-weight: 900; line-height: 1; margin-bottom: 18px; letter-spacing: -0.02em; }
+  .col .cap { font-size: 23px; color: var(--ink-3); margin-bottom: 30px; }
+  .col .box { border: 2px solid var(--line); border-radius: 4px; padding: 24px 26px 26px; margin-bottom: 22px; }
+  .col.on .box { border-color: var(--accent); background: var(--accent-wash); }
+  .col .box .t { font-size: 26px; font-weight: 900; margin-bottom: 14px; }
+  .col.on .box .t { color: var(--accent); }
+  .col .box .d { font-size: 22px; color: var(--ink-2); line-height: 1.65; }
+  .col .box .d b { color: var(--ink); font-weight: 700; }
+  .col .act { font-size: 23px; color: var(--ink-2); line-height: 1.65; padding-top: 20px; border-top: 1px solid var(--line-soft); }
+  .col .act b { color: var(--ink); font-weight: 700; }
+  .verdict { position: absolute; left: var(--pad); top: 792px; width: 1700px; background: var(--ink); color: #fff; border-radius: 4px; padding: 30px 36px 32px; }
+  .verdict .t { font-size: 30px; font-weight: 900; margin-bottom: 16px; }
+  .verdict .d { font-size: 24px; line-height: 1.7; color: rgba(255,255,255,0.86); }
+  .verdict .d b { color: #fff; font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">为什么必须三选一，而不是「买或不买」</div>
+  <div class="rule"></div>
+
+  <div class="cmp">
+    <div class="col">
+      <div class="hd">只看二元结果</div>
+      <div class="big">57.7%</div>
+      <div class="cap">未转化 —— 一个笼统的数字，装着 346 个人</div>
+      <div class="box"><div class="t">这 346 人里装着三类完全不同的人</div><div class="d"><b>114 人</b>本来要买、被竞品抢走了；<b>233 人</b>根本不知道去哪儿买；<b>2 人</b>本来就不需要这个品类。</div></div>
+      <div class="act">学生看到这个数字，只能得出一个动作：<b>加大投放</b>。而这个动作对第一类人方向错了，对第三类人完全无效。</div>
+    </div>
+    <div class="col on">
+      <div class="hd">三向选择加归因</div>
+      <div class="big">19.1%</div>
+      <div class="cap">买竞品 —— 逐人可查的一档</div>
+      <div class="box"><div class="t">三类人被分开，并且各有原因</div><div class="d">「渠道买不到」<b>233 人</b>——该换渠道；「主张不对路」<b>111 人</b>——该换主张；「本来就不需要」<b>2 人</b>——不该再花钱。</div></div>
+      <div class="act">学生看到的是一个<b>可行动的诊断</b>：每一类流失都对应一种补救动作，而且这些动作互相不能替代。</div>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="t">混在一个「未转化」里，策略就无从谈起</div>
+    <div class="d">这三类人需要的下一步动作<b>完全相反</b>。所以人群模拟必须三向选择，归因必须逐类给出——这不是功能丰富，是教学能不能成立的前提。</div>
+  </div>
+
+
+</body>
+</html>

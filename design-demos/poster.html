@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>营小理 · 虚拟教学实验宣传海报</title>
+<style>
+  :root {
+    --ink: #101317;
+    --paper: #fbfaf8;
+    --indigo: #4f46e5;
+    --indigo-soft: #7d76df;
+    --indigo-faint: #c9c5f2;
+    --sand: #cfc8ba;
+    --dim: #6b7078;
+    --hairline: #ddd8cf;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #e8e4dc;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: var(--ink);
+    display: flex; justify-content: center; padding: 40px 0;
+  }
+  .poster {
+    width: 1080px;
+    background: var(--paper);
+    box-shadow: 0 24px 80px rgba(16,19,23,.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .mono { font-family: "SF Mono", "JetBrains Mono", Consolas, monospace; letter-spacing: .08em; }
+
+  /* ── 顶部 ─────────────────────────────── */
+  .head {
+    padding: 64px 72px 0;
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .brand { font-size: 22px; font-weight: 700; color: var(--indigo); }
+  .brand-tag { font-size: 13px; color: var(--dim); letter-spacing: .12em; }
+
+  .hero { padding: 56px 72px 0; }
+  .kicker {
+    font-size: 15px; color: var(--indigo); letter-spacing: .28em; font-weight: 600;
+  }
+  h1 {
+    margin-top: 22px;
+    font-size: 64px; line-height: 1.22; font-weight: 800; letter-spacing: .01em;
+  }
+  h1 .em { color: var(--indigo); }
+  .definition {
+    margin-top: 28px;
+    border-left: 3px solid var(--indigo);
+    padding: 6px 0 6px 24px;
+    font-size: 17.5px; line-height: 1.95; color: #3a3f47; max-width: 62em;
+  }
+  .definition strong { color: var(--ink); }
+  .criterion {
+    margin-top: 16px; font-size: 15px; color: var(--dim); line-height: 1.8;
+  }
+  .criterion b { color: var(--indigo); font-weight: 700; }
+
+  /* ── 痛点 / 方案 双栏 ─────────────────── */
+  .duo {
+    margin: 44px 72px 0;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 36px;
+  }
+  .duo h3 {
+    font-size: 15px; letter-spacing: .2em; color: var(--dim); font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .duo h3::before { content: ""; width: 22px; height: 2px; background: var(--indigo); }
+  .duo ul { list-style: none; margin-top: 14px; }
+  .duo li { font-size: 15.5px; line-height: 1.75; padding-left: 16px; position: relative; margin-bottom: 9px; color: #2c3138; }
+  .duo li::before { content: ""; position: absolute; left: 0; top: .72em; width: 6px; height: 6px; border-radius: 50%; background: var(--indigo-faint); }
+  .pain li::before { background: var(--sand); }
+
+  /* ── 点阵可视化 ───────────────────────── */
+  .dots-section {
+    margin: 48px 72px 0;
+    border-top: 1px solid var(--hairline);
+    padding-top: 40px;
+  }
+  .dots-title { display: flex; align-items: baseline; gap: 18px; }
+  .dots-title h2 { font-size: 26px; font-weight: 800; }
+  .dots-title span { font-size: 13.5px; color: var(--dim); }
+  .ledger { margin-top: 26px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .ledger svg { display: block; }
+  .legend {
+    margin-top: 18px; display: flex; gap: 34px; font-size: 14px; color: #2c3138;
+  }
+  .legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; }
+  .legend .num { font-family: Consolas, monospace; color: var(--dim); font-size: 13px; margin-left: 6px; }
+
+  /* ── 四机制 ───────────────────────────── */
+  .mech {
+    margin: 48px 72px 0;
+    border-top: 1px solid var(--hairline);
+    padding-top: 40px;
+  }
+  .mech h2 { font-size: 26px; font-weight: 800; }
+  .mech-grid {
+    margin-top: 26px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .mech-card {
+    background: #fff; border: 1px solid var(--hairline); border-radius: 14px;
+    padding: 24px 26px;
+  }
+  .mech-card .no {
+    font-family: Consolas, monospace; font-size: 13px; color: var(--indigo); letter-spacing: .1em;
+  }
+  .mech-card h4 { margin-top: 8px; font-size: 18.5px; font-weight: 700; }
+  .mech-card p { margin-top: 10px; font-size: 14px; line-height: 1.85; color: var(--dim); }
+
+  /* ── 反向设计 ─────────────────────────── */
+  .design {
+    margin: 48px 72px 0;
+    border-top: 1px solid var(--hairline);
+    padding-top: 40px;
+  }
+  .design h2 { font-size: 26px; font-weight: 800; }
+  .design-sub { margin-top: 10px; font-size: 15px; line-height: 1.85; color: #3a3f47; max-width: 66em; }
+  .design-sub b { color: var(--indigo); }
+  .steps { margin-top: 24px; display: grid; grid-template-columns: 1fr 40px 1fr 40px 1fr; align-items: stretch; }
+  .step {
+    background: #fff; border: 1px solid var(--hairline); border-radius: 14px; padding: 20px 22px;
+  }
+  .step h5 { font-size: 16px; font-weight: 700; color: var(--indigo); }
+  .step p { margin-top: 8px; font-size: 13.5px; line-height: 1.75; color: var(--dim); }
+  .arrow { display: flex; align-items: center; justify-content: center; color: var(--indigo-soft); font-size: 22px; font-weight: 300; }
+
+  /* ── 底部 ─────────────────────────────── */
+  .foot {
+    margin-top: 52px;
+    background: var(--ink);
+    color: #cfc8ba;
+    padding: 34px 72px 38px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .foot .line1 { font-size: 17px; font-weight: 600; color: #fbfaf8; }
+  .foot .line2 { margin-top: 8px; font-size: 12.5px; letter-spacing: .06em; }
+  .foot .logo { font-size: 20px; font-weight: 800; color: #fbfaf8; }
+  .foot .logo span { color: var(--indigo-faint); }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <div class="head">
+    <div class="brand">营小理 <span style="font-weight:400;color:var(--dim);font-size:15px;">| 市场营销虚拟教学实验平台</span></div>
+    <div class="brand-tag mono">多校独立部署 · SaaS</div>
+  </div>
+
+  <div class="hero">
+    <div class="kicker">教 学 法 创 新 · VIRTUAL TEACHING EXPERIMENT</div>
+    <h1>不是讲完再练，<br>是<span class="em">先让判断被检验</span>，再回头讲。</h1>
+    <div class="definition">
+      <strong>虚拟教学实验</strong>，是把一个决策处境压缩成可复现的模型，让学生在课堂内承担后果、反复试错，从而为抽象理论建立经验锚点的一种教学形式。
+    </div>
+    <div class="criterion">
+      它的判据不是「像不像真的」，而是 <b>「学生的判断能不能被检验」</b>。
+    </div>
+  </div>
+
+  <div class="duo">
+    <div>
+      <h3>解决的痛点</h3>
+      <ul class="pain">
+        <li>文科与经管课堂「先讲后练」：结论先给，练只是复述</li>
+        <li>案例课没有后果：学生说完方案就下课，判断无人对账</li>
+        <li>角色扮演只剩体验：共鸣很多，理论锚点一个没落下</li>
+        <li>期末一张卷：无法回答「这个学生会不会做决策」</li>
+      </ul>
+    </div>
+    <div>
+      <h3>我们的方案</h3>
+      <ul>
+        <li>600 个数字人组成的市场，每人有人格参数，逐人结算</li>
+        <li>确定性引擎先行出数，智能体只能解释、不能编造结果</li>
+        <li>每一轮反馈都指向「下一步该改什么」，而非一个分数</li>
+        <li>教师备课台自由编排阶段：读题 → 决策 → 复盘 → 迁移</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dots-section">
+    <div class="dots-title">
+      <h2>同一批 600 人，换一个策略，被说服的是另一群人</h2>
+      <span>每一个点是一位消费者 · 按收入由低到高排开 · 换策略时位置不动，只有颜色在变</span>
+    </div>
+    <div class="ledger" id="ledger"></div>
+    <div class="legend">
+      <span><i class="dot" style="background:#4f46e5"></i>接受你的方案<span class="num" id="n-me"></span></span>
+      <span><i class="dot" style="background:#7d76df"></i>买了竞品<span class="num" id="n-rival"></span></span>
+      <span><i class="dot" style="background:#cfc8ba"></i>这一轮不买<span class="num" id="n-exit"></span></span>
+      <span style="color:var(--dim)">数字人群模拟群众反应 · 确定性结算 · 同种子同结果</span>
+    </div>
+  </div>
+
+  <div class="mech">
+    <h2>四大核心机制</h2>
+    <div class="mech-grid">
+      <div class="mech-card">
+        <div class="no">MECHANISM 01</div>
+        <h4>数字人群模拟群众反应</h4>
+        <p>600 位数字消费者各有价格敏感度、品牌忠诚、渠道偏好与收入。方案一出，逐人判定买谁、不买，前端以点阵呈现——「转化率 56.5%」背后是可指认的 339 个人。</p>
+      </div>
+      <div class="mech-card">
+        <div class="no">MECHANISM 02</div>
+        <h4>理论转化成智能体</h4>
+        <p>价格歧视、锚定效应被写成理论体：核心问题、概念、易错点。导师、竞对、消费者由智能体扮演——但数字永远先于语言产生，模型不可能编造结果。</p>
+      </div>
+      <div class="mech-card">
+        <div class="no">MECHANISM 03</div>
+        <h4>多介质模式</h4>
+        <p>理论、案例、方法先在介质工坊里被做成可运行的介质，再装配进课堂。教学资产可复用、可跨校沉淀，而不是一次性课件。</p>
+      </div>
+      <div class="mech-card">
+        <div class="no">MECHANISM 04</div>
+        <h4>灵活多变的实验设计</h4>
+        <p>处境层、主体层、结算层、命名层逐层可装配：同一套引擎，可以是定价实验、渠道实验，也可以是教师自创的任何决策处境。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="design">
+    <h2>反向设计的学习模式</h2>
+    <p class="design-sub">
+      理工科必须先讲基尔霍夫定律才能做电路实验——操作有前后依赖。文科与经管没有这种依赖，
+      「先讲后练」只是沿袭。营小理把顺序倒过来：
+    </p>
+    <div class="steps">
+      <div class="step">
+        <h5>① 先定判据</h5>
+        <p>这堂课要能检验学生什么判断？判据写在每一幕的开头，课末逐条回扣。</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <h5>② 再造处境</h5>
+        <p>把判断放进一个必须做决定、且决定有可复现后果的处境里。</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <h5>③ 后置解释</h5>
+        <p>学生在试错中撞到规律，理论作为解释浮现——先有经验锚点，再有抽象概念。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <div class="line1">让每一个营销判断，都在课堂内被检验。</div>
+      <div class="line2">中国海洋大学管理学院 · 面向普通高校市场营销专业 · 多租户独立部署</div>
+    </div>
+    <div class="logo">营小理<span>.edu</span></div>
+  </div>
+
+</div>
+
+<script>
+// 点阵：用结算引擎同款的确定性散列，把 600 人按伪随机但固定的方式着色。
+// 海报是静态交付物，不接后端；这里复刻「同一批人、换策略只换颜色」的视觉语义。
+function hash(seed, i) {
+  let h = (seed ^ Math.imul(i + 1, 0x9e3779b1)) >>> 0
+  h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0
+  h ^= h >>> 16
+  return (h >>> 0) / 0xffffffff
+}
+// 三档占比取自真实结算：低价策略 56.5% 接受 / 22.0% 竞品 / 21.5% 不买
+const SHARE = { me: 0.565, rival: 0.220, exit: 0.215 }
+const COLORS = { me: '#4f46e5', rival: '#7d76df', exit: '#cfc8ba' }
+const N = 600, COLS = 40, STEP = 14, R = 4.4
+const rows = Math.ceil(N / COLS)
+let svg = `<svg width="${COLS*STEP}" height="${rows*STEP}" viewBox="0 0 ${COLS*STEP} ${rows*STEP}">`
+for (let i = 0; i < N; i++) {
+  const v = hash(20260314, i)
+  const kind = v < SHARE.me ? 'me' : v < SHARE.me + SHARE.rival ? 'rival' : 'exit'
+  const x = 6 + (i % COLS) * STEP, y = 6 + Math.floor(i / COLS) * STEP
+  svg += `<circle cx="${x}" cy="${y}" r="${R}" fill="${COLORS[kind]}" />`
+}
+svg += '</svg>'
+document.getElementById('ledger').innerHTML = svg
+document.getElementById('n-me').textContent = ` ${Math.round(N*SHARE.me)} 人`
+document.getElementById('n-rival').textContent = ` ${Math.round(N*SHARE.rival)} 人`
+document.getElementById('n-exit').textContent = ` ${Math.round(N*SHARE.exit)} 人`
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>权限与多租户：一所学校的边界在哪</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .ladder { position: absolute; left: var(--pad); top: 236px; width: 1040px; }
+  .ladder .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 20px; }
+  .lv { display: flex; align-items: stretch; border-top: 1px solid var(--line); }
+  .lv:last-child { border-bottom: 1px solid var(--line); }
+  .lv .r { width: 250px; padding: 18px 24px 18px 22px; }
+  .lv .r .n { font-size: 27px; font-weight: 900; }
+  .lv.on .r .n { color: var(--accent); }
+  .lv .r .s { font-size: 18px; color: var(--ink-3); margin-top: 6px; }
+  .lv .p { flex: 1; padding: 20px 0; font-size: 21px; color: var(--ink-2); line-height: 1.55; }
+  .lv .p b { color: var(--ink); font-weight: 700; }
+  .lv .p .no { color: var(--ink-3); }
+  .bar2 { position: absolute; left: 0; top: 0; width: 6px; height: 100%; background: var(--line); }
+  .lv.on .bar2 { background: var(--accent); }
+
+  .side { position: absolute; left: 1210px; top: 236px; width: 600px; }
+  .side .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 20px; }
+  .iso { border: 2px solid var(--line); border-radius: 4px; padding: 20px 22px 22px; margin-bottom: 18px; }
+  .iso.on { border-color: var(--accent); background: var(--accent-wash); }
+  .iso .t { font-size: 24px; font-weight: 900; margin-bottom: 10px; }
+  .iso.on .t { color: var(--accent); }
+  .iso .d { font-size: 20px; color: var(--ink-2); line-height: 1.58; }
+  .iso .d b { color: var(--ink); font-weight: 700; }
+
+  .tail { position: absolute; left: var(--pad); top: 884px; width: 1700px; font-size: 24px; color: var(--ink-2); line-height: 1.65; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">权限与多租户：一所学校的边界在哪</div>
+  <div class="rule"></div>
+
+  <div class="ladder">
+    <div class="hd">五类角色 —— 权限写成一张表，不散落在页面里</div>
+    <div class="lv on"><div class="bar2"></div><div class="r"><div class="n">平台运营方</div><div class="s">落点：全站概览</div></div><div class="p">建学校、发布内置资产、看全站用量。<b class="no">不读任何学校的课堂内容与学生数据。</b></div></div>
+    <div class="lv"><div class="bar2"></div><div class="r"><div class="n">学校管理员</div><div class="s">落点：学校概览</div></div><div class="p">本校成员与角色、班级、本校资产、本校全部数据与配额。<b class="no">看不到别校任何一行。</b></div></div>
+    <div class="lv"><div class="bar2"></div><div class="r"><div class="n">课程负责人</div><div class="s">落点：教学台</div></div><div class="p">建课程与班级、编排模式、看所辖班级数据。<b class="no">不能改成员角色。</b></div></div>
+    <div class="lv"><div class="bar2"></div><div class="r"><div class="n">教师</div><div class="s">落点：教学台</div></div><div class="p">建自己的班级、开课、生成介质、看自己班级数据。<b class="no">不能动模式与他人的班。</b></div></div>
+    <div class="lv"><div class="bar2"></div><div class="r"><div class="n">助教</div><div class="s">落点：教学台</div></div><div class="p">只读：看被指派班级的数据，辅助批阅。<b class="no">不能开课、不能生成介质。</b></div></div>
+  </div>
+
+  <div class="side">
+    <div class="hd">两类权限必须分开，混在一起必然漏</div>
+    <div class="iso on"><div class="t">角色级：能不能做这类事</div><div class="d">集中在一张矩阵里。<b>越权能被测试逐个枚举</b>，不会出现「A 页面拦了、B 页面没拦」这种漏洞。</div></div>
+    <div class="iso"><div class="t">行级：能做的事是不是只限自己这边</div><div class="d">教师有「读全部课堂」的权限，<b>但查询必须再按班级归属收窄。</b>只做角色级判断，教师就能读到同事的班。</div></div>
+    <div class="iso"><div class="t">强弱序：只能管比自己弱的人</div><div class="d">学校管理员能改教师的角色，<b>但不能改另一位学校管理员</b>——否则两个管理员可以互相降权。</div></div>
+  </div>
+
+  <div class="tail">
+    全国平台的权限会持续长出来（院系、审批、只读审计）。<b>把它写成一张表，代价是加权限要改代码；收益是每一次越权都拦得住，而且能被测出来。</b>
+  </div>
+
+
+</body>
+</html>

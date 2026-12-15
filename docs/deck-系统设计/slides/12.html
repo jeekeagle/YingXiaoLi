@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>一节课的数据流</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .flow { position: absolute; left: var(--pad); top: 236px; width: 1700px; }
+  .top { display: flex; gap: 22px; margin-bottom: 30px; }
+  .box { flex: 1; border: 2px solid var(--line); border-radius: 4px; padding: 24px 26px 26px; }
+  .box .k { font-size: 19px; letter-spacing: 0.12em; color: var(--ink-3); margin-bottom: 14px; }
+  .box .t { font-size: 28px; font-weight: 900; line-height: 1.35; margin-bottom: 14px; }
+  .box .d { font-size: 21px; color: var(--ink-2); line-height: 1.65; }
+  .box.eng { background: var(--ink); border-color: var(--ink); }
+  .box.eng .k { color: rgba(255,255,255,0.6); }
+  .box.eng .t { color: #fff; }
+  .box.eng .d { color: rgba(255,255,255,0.82); }
+  .factline { position: relative; height: 4px; background: var(--ink); margin: 44px 0 26px; }
+  .factline .lab { position: absolute; left: 0; top: -40px; font-size: 21px; font-weight: 700; color: var(--accent); letter-spacing: 0.1em; }
+  .five { display: flex; gap: 20px; }
+  .five .b { flex: 1; border-top: 4px solid var(--accent); padding-top: 20px; }
+  .five .b .n { font-size: 26px; font-weight: 900; margin-bottom: 12px; }
+  .five .b .d { font-size: 21px; color: var(--ink-2); line-height: 1.58; margin-bottom: 14px; }
+  .five .b .io { font-size: 19px; color: var(--ink-3); line-height: 1.55; }
+  .five .b .io b { color: var(--ink-2); font-weight: 700; }
+  .lock { position: absolute; left: var(--pad); top: 706px; width: 1700px; display: flex; gap: 26px; }
+  .lock .c { flex: 1; background: var(--accent-wash); border-radius: 4px; padding: 22px 26px 24px; }
+  .lock .c .t { font-size: 25px; font-weight: 900; color: var(--accent); margin-bottom: 14px; }
+  .lock .c .d { font-size: 22px; color: var(--ink-2); line-height: 1.6; }
+  .lock .c .d b { color: var(--ink); font-weight: 700; }
+  .tail { position: absolute; left: var(--pad); top: 908px; width: 1700px; font-size: 24px; color: var(--ink-2); line-height: 1.65; }
+  .tail b { color: var(--ink); font-weight: 700; }
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">一节课的数据流：只有一个主干</div>
+  <div class="rule"></div>
+
+  <div class="flow">
+    <div class="top">
+      <div class="box"><div class="k">输入</div><div class="t">学生提交决策</div><div class="d">定价、投放、服务质量、渠道、主张。决策是学生的，不是平台替他做的。</div></div>
+      <div class="box eng"><div class="k">结算引擎</div><div class="t">确定性计算</div><div class="d">纯函数。不查库、不调模型、不依赖时间。同一组输入必然同一组输出。</div></div>
+      <div class="box"><div class="k">中间产物</div><div class="t">事实清单</div><div class="d">结算结果被格式化成人类可读的事实清单，此后所有智能体的输入只有这份清单。</div></div>
+    </div>
+
+    <div class="factline"><span class="lab">事实线 —— 唯一的接口</span></div>
+
+    <div class="five">
+      <div class="b"><div class="n">角色发声</div><div class="d">有立场的角色替学生把后果说出来</div><div class="io"><b>输入</b>　人设 · 可见状态 · 本轮事实</div></div>
+      <div class="b"><div class="n">人群发声</div><div class="d">被抽中的数字人各说一句，引用归因</div><div class="io"><b>输入</b>　成员画像 · 归因标签</div></div>
+      <div class="b"><div class="n">事件涌现</div><div class="d">状态异常时触发，并记录原因</div><div class="io"><b>输入</b>　世界状态的偏离量</div></div>
+      <div class="b"><div class="n">理论浮现</div><div class="d">解释刚发生的事，并追问反事实</div><div class="io"><b>输入</b>　本轮事实 · 理论候选</div></div>
+      <div class="b"><div class="n">落库与复盘</div><div class="d">每轮都落库，供复盘与审计</div><div class="io"><b>输入</b>　本局全部消息</div></div>
+    </div>
+  </div>
+
+  <div class="lock">
+    <div class="c"><div class="t">开一局就把人格钉住</div><div class="d">会话创建时把智能体版本号钉住，此后只认这张表。教师中途改提示词派生的新版本<b>不会串进进行中的一局</b>。</div></div>
+    <div class="c"><div class="t">缺失版本时显式失败</div><div class="d">找不到钉住的那个版本就报错，<b>不静默切换到其他版本</b>。同一局里不能遇到两个版本的「竞品总监」。</div></div>
+  </div>
+
+  <div class="tail">
+    <b>每一轮的固定次序：结算 → 归因与分群 → 事件 → 角色发声 → 人群发声 → 理论浮现。</b>
+    这个次序不是实现细节，是原则二的执行机制——如果角色发声能先于结算，模型就有机会「猜」结果，然后被结算打脸。
+  </div>
+</body>
+</html>

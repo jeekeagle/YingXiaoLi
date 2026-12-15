@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>案例一：读错归因，钱会白花</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .chart { position: absolute; left: var(--pad); top: 236px; width: 1050px; }
+  .chart .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 18px; }
+  .plot { position: relative; height: 400px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  .gridl { position: absolute; left: 0; width: 100%; border-top: 1px dashed var(--line-soft); }
+  .gl { position: absolute; left: -72px; width: 62px; text-align: right; font-size: 18px; color: var(--ink-3); }
+  .zero { position: absolute; left: 0; width: 100%; border-top: 2px solid var(--ink-3); }
+  .zerol { position: absolute; left: -72px; width: 62px; text-align: right; font-size: 18px; color: var(--ink-2); font-weight: 700; }
+  .pts { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+  .seg { position: absolute; height: 5px; background: var(--accent); transform-origin: left center; }
+  .pt { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); margin: -9px 0 0 -9px; }
+  .pt .lab { position: absolute; left: -30px; top: -40px; width: 78px; text-align: center; font-size: 20px; font-weight: 900; color: var(--accent); }
+  .pt .cap { position: absolute; left: -46px; top: 24px; width: 110px; text-align: center; font-size: 18px; color: var(--ink-2); line-height: 1.35; }
+  .pt .cap.up { top: -84px; }
+  .pt .lab.up { top: 12px; }
+  .xax { display: flex; margin-top: 14px; }
+  .xax div { flex: 1; text-align: center; font-size: 20px; font-weight: 700; color: var(--ink-2); }
+
+  .side { position: absolute; left: 1210px; top: 236px; width: 600px; }
+  .side .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 18px; }
+  .rd { border-top: 1px solid var(--line); padding: 16px 0 18px; }
+  .rd:last-of-type { border-bottom: 1px solid var(--line); }
+  .rd .t { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .rd .t .n { font-size: 22px; font-weight: 900; }
+  .rd .t .v { font-size: 22px; font-weight: 900; }
+  .rd .t .v.neg { color: var(--ink-3); }
+  .rd .t .v.pos { color: var(--accent); }
+  .rd .d { font-size: 20px; color: var(--ink-2); line-height: 1.55; }
+  .rd .d b { color: var(--ink); font-weight: 700; }
+  .rd .g { font-size: 18px; color: var(--ink-3); margin-top: 8px; }
+
+  .tail { position: absolute; left: var(--pad); top: 884px; width: 1700px; font-size: 24px; color: var(--ink-2); line-height: 1.65; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">案例一：读错归因，钱会白花</div>
+  <div class="rule"></div>
+
+  <div class="chart">
+    <div class="hd">利润曲线（实测值，5 个随机种子取均值）</div>
+    <div class="plot">
+      <div class="gridl" style="bottom: 400px"></div>
+      <div class="gl" style="bottom: 390px">40,000</div>
+      <div class="gridl" style="bottom: 200px"></div>
+      <div class="gl" style="bottom: 190px">10,000</div>
+      <div class="gridl" style="bottom: 0px"></div>
+      <div class="gl" style="bottom: -10px">-20,000</div>
+      <div class="zero" style="bottom: 133px"></div>
+      <div class="zerol" style="bottom: 123px">0</div>
+      <div class="pts">
+        <div class="seg" style="left: 84px; bottom: 159px; width: 323px; transform: rotate(24.61deg)"></div>
+        <div class="seg" style="left: 378px; bottom: 24px; width: 367px; transform: rotate(-36.71deg)"></div>
+        <div class="seg" style="left: 672px; bottom: 243px; width: 316px; transform: rotate(-21.39deg)"></div>
+        <div class="pt" style="left: 84px; bottom: 159px"><div class="lab up">3,803</div><div class="cap up">选错渠道
+商超只覆盖 23%</div></div>
+        <div class="pt" style="left: 378px; bottom: 24px"><div class="lab up">-16,396</div><div class="cap up">读错归因
+加投放不加渠道</div></div>
+        <div class="pt" style="left: 672px; bottom: 243px"><div class="lab">16,486</div><div class="cap">读对归因
+只换渠道</div></div>
+        <div class="pt" style="left: 966px; bottom: 358px"><div class="lab">33,756</div><div class="cap">再修正主张
+与服务质量</div></div>
+      </div>
+    </div>
+    <div class="xax" style="position: relative; height: 30px">
+      <div style="position: absolute; left: 84px; width: 160px; margin-left: -80px; text-align: center">第 1 轮</div>
+      <div style="position: absolute; left: 378px; width: 160px; margin-left: -80px; text-align: center">第 2 轮</div>
+      <div style="position: absolute; left: 672px; width: 160px; margin-left: -80px; text-align: center">第 3 轮</div>
+      <div style="position: absolute; left: 966px; width: 160px; margin-left: -80px; text-align: center">第 4 轮</div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="hd">每轮改了什么</div>
+    <div class="rd"><div class="t"><div class="n">第 1 轮 · 选错渠道</div><div class="v pos">3,803</div></div><div class="d">定价 100、投 3 万、主张「高性价比」，渠道选商超。</div><div class="g">转化 30.7%　渠道买不到 310 人</div></div>
+    <div class="rd"><div class="t"><div class="n">第 2 轮 · 读错归因</div><div class="v neg">-16,396</div></div><div class="d">预算加到 6 万，<b>渠道不变</b>。归因写着渠道问题，动作却是加投放。</div><div class="g">转化 39.6%　渠道买不到仍有 276 人</div></div>
+    <div class="rd"><div class="t"><div class="n">第 3 轮 · 读对归因</div><div class="v pos">16,486</div></div><div class="d">同样的 3 万，<b>只把渠道换成便利店</b>。</div><div class="g">转化 42.3%　渠道买不到降到 233 人</div></div>
+    <div class="rd"><div class="t"><div class="n">第 4 轮 · 修正主张</div><div class="v pos">33,756</div></div><div class="d">渠道对了之后，主张换成「控糖与健康」、服务提到 0.9。</div><div class="g">转化 58.0%　渠道买不到 160 人</div></div>
+  </div>
+
+  <div class="tail">
+    第 2 轮是<b>故意演的一次错误</b>：上一轮归因明明写着「渠道买不到」是最大的一类，这一轮却把预算加满、渠道不变。转化率只涨了 8.9 个点，<b>利润直接转负</b>——钱白花了。演示一堂课怎么教思维，只演「做对了」是演不出来的。
+  </div>
+
+
+</body>
+</html>

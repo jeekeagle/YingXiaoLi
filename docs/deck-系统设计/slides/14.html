@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>三向选择与七类流失归因</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .fork { position: absolute; left: var(--pad); top: 228px; width: 1700px; display: flex; gap: 40px; align-items: stretch; }
+  .src { width: 400px; background: var(--ink); color: #fff; border-radius: 4px; padding: 24px 28px 26px; }
+  .src .n { font-size: 27px; font-weight: 900; line-height: 1.35; margin-bottom: 14px; }
+  .src .d { font-size: 20px; line-height: 1.62; color: rgba(255,255,255,0.82); }
+  .ways { flex: 1; display: flex; gap: 26px; }
+  .way { flex: 1; border-top: 5px solid var(--line); padding-top: 18px; }
+  .way.on { border-top-color: var(--accent); }
+  .way .n { font-size: 29px; font-weight: 900; margin-bottom: 10px; }
+  .way.on .n { color: var(--accent); }
+  .way .c { font-size: 54px; font-weight: 900; line-height: 1; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .way .s { font-size: 19px; color: var(--ink-3); margin-bottom: 14px; }
+  .way .d { font-size: 20px; color: var(--ink-2); line-height: 1.58; }
+  .way .d b { color: var(--ink); font-weight: 700; }
+
+  .cond { position: absolute; left: var(--pad); top: 520px; width: 1700px; }
+  .cond .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 18px; }
+  .cond .hd b { color: var(--ink); font-weight: 700; letter-spacing: 0; }
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 16px; }
+  .g { border-top: 4px solid var(--line); padding-top: 16px; }
+  .g.on { border-top-color: var(--accent); }
+  .g .n { font-size: 22px; font-weight: 900; margin-bottom: 10px; }
+  .g.on .n { color: var(--accent); }
+  .g .w { font-size: 19px; color: var(--ink-2); line-height: 1.5; margin-bottom: 10px; }
+  .g .w b { color: var(--ink); font-weight: 700; }
+  .g .v { font-size: 30px; font-weight: 900; line-height: 1; margin-bottom: 6px; }
+  .g .a { font-size: 18px; color: var(--ink-3); line-height: 1.45; }
+
+  .act { position: absolute; left: var(--pad); top: 800px; width: 1700px; display: flex; gap: 26px; }
+  .act .c { flex: 1; background: var(--accent-wash); border-radius: 4px; padding: 20px 26px 22px; }
+  .act .c .t { font-size: 23px; font-weight: 900; color: var(--accent); margin-bottom: 10px; }
+  .act .c .d { font-size: 20px; color: var(--ink-2); line-height: 1.58; }
+  .act .c .d b { color: var(--ink); font-weight: 700; }
+
+  .tail { position: absolute; left: var(--pad); top: 950px; width: 1700px; font-size: 23px; color: var(--ink-2); line-height: 1.55; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">三向选择与七类流失归因</div>
+  <div class="rule"></div>
+
+  <div class="fork">
+    <div class="src">
+      <div class="n">一个数字人<br>面对一份方案</div>
+      <div class="d">他不是简单地「买或不买」，而是在三样东西之间做选择：买你的、买竞品的、什么都不买。三个效用放在同一把尺子上，按随机效用模型算出概率。</div>
+    </div>
+    <div class="ways">
+      <div class="way on"><div class="n">买我</div><div class="c">254</div><div class="s">占 42.3%</div><div class="d">转化率就是这一档。结算引擎报告的「转化率」指的就是它。</div></div>
+      <div class="way"><div class="n">买竞品</div><div class="c">114</div><div class="s">占 19.1%</div><div class="d">这部分人<b>本来要买</b>，被竞品抢走了。下一步该守价格带或做差异化。</div></div>
+      <div class="way"><div class="n">都不买</div><div class="c">232</div><div class="s">占 38.7%</div><div class="d">这里面既有<b>本来就不需要这个品类</b>的人，也有方案没做对的人。两者必须分开。</div></div>
+    </div>
+  </div>
+
+  <div class="cond">
+    <div class="hd">七类流失归因 —— <b>每一类只在特定条件下才出现，所以它一旦出现就是诊断</b>　人数取自该类最典型的那个方案</div>
+    <div class="grid">
+      <div class="g on"><div class="n">渠道买不到</div><div class="w">铺货渠道<b>不是他常买的那个</b></div><div class="v">233</div><div class="a">换渠道</div></div>
+      <div class="g on"><div class="n">主张不对路</div><div class="w">价值主张<b>没说到他关心的点上</b></div><div class="v">111</div><div class="a">换主张</div></div>
+      <div class="g"><div class="n">没认知到</div><div class="w">投放<b>为零或极低</b>时出现</div><div class="v">549</div><div class="a">加投放</div></div>
+      <div class="g"><div class="n">价格太高</div><div class="w">定价<b>明显高于基准价</b>时出现</div><div class="v">155</div><div class="a">降价或加价值</div></div>
+      <div class="g"><div class="n">服务不够</div><div class="w">服务质量<b>低于及格线</b>时出现</div><div class="v">7</div><div class="a">提服务质量</div></div>
+      <div class="g"><div class="n">被竞品截流</div><div class="w">方案<b>各项都合格</b>却仍选了竞品</div><div class="v">1</div><div class="a">守价格带</div></div>
+      <div class="g"><div class="n">本来就不需要</div><div class="w">方案<b>各项都合格</b>却仍不买</div><div class="v">2</div><div class="a">不该再花钱</div></div>
+    </div>
+  </div>
+
+  <div class="act">
+    <div class="c"><div class="t">归因必须引用，不能编造</div><div class="d">归因被拼进成员标签交给模型，提示词钉死一句：<b>括号里的原因是唯一依据</b>。模型不能编造「他说因为太贵」。</div></div>
+    <div class="c"><div class="t">后两类是刻意留出来的</div><div class="d">方案已经合格却仍然流失——此时继续改方案没有意义，问题是竞争格局或品类本身。<b>这一条是教学生「什么时候该停手」。</b></div></div>
+  </div>
+
+  <div class="tail">
+    同一批 600 人、同一套规则：<b>方案做对了，归因就退场。</b>学生读到的不是一张固定的归因表，而是「我这一轮到底错在哪一环」——诊断与动作之间有确定的对应关系。
+  </div>
+
+
+</body>
+</html>

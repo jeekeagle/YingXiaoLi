@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>智能体：三段提示词加一道契约</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .kinds { position: absolute; left: var(--pad); top: 224px; width: 1700px; display: flex; gap: 22px; }
+  .k { flex: 1; border-top: 5px solid var(--line); padding-top: 20px; }
+  .k.on { border-top-color: var(--accent); }
+  .k .n { font-size: 26px; font-weight: 900; margin-bottom: 10px; }
+  .k.on .n { color: var(--accent); }
+  .k .c { font-size: 52px; font-weight: 900; line-height: 1; margin-bottom: 10px; letter-spacing: -0.02em; }
+  .k .d { font-size: 19px; color: var(--ink-2); line-height: 1.55; }
+  .k .d b { color: var(--ink); font-weight: 700; }
+
+  .stack { position: absolute; left: var(--pad); top: 428px; width: 1700px; display: flex; gap: 40px; }
+  .scol { flex: 1; }
+  .scol .hd { font-size: 24px; font-weight: 900; margin-bottom: 14px; }
+  .seg { border-left: 5px solid var(--line); padding: 2px 0 2px 20px; margin-bottom: 14px; }
+  .seg.on { border-left-color: var(--accent); }
+  .seg .t { font-size: 20px; font-weight: 900; color: var(--ink-3); letter-spacing: 0.06em; margin-bottom: 6px; }
+  .seg.on .t { color: var(--accent); }
+  .seg .d { font-size: 19px; color: var(--ink-2); line-height: 1.55; }
+  .seg .d b { color: var(--ink); font-weight: 700; }
+
+  .guard { position: absolute; left: var(--pad); top: 792px; width: 1700px; background: var(--ink); color: #fff; border-radius: 4px; padding: 24px 32px 26px; display: flex; gap: 40px; align-items: center; }
+  .guard .t { width: 280px; font-size: 26px; font-weight: 900; line-height: 1.35; }
+  .guard .d { flex: 1; font-size: 21px; line-height: 1.6; color: rgba(255,255,255,0.86); }
+  .guard .d b { color: #fff; font-weight: 700; }
+
+  .tail { position: absolute; left: var(--pad); top: 948px; width: 1700px; font-size: 23px; color: var(--ink-2); line-height: 1.6; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">智能体：三段提示词加一道契约</div>
+  <div class="rule"></div>
+
+  <div class="kinds">
+    <div class="k on"><div class="n">生成类</div><div class="c">20</div><div class="d">把资料压成一份可直接投屏或印发的介质。<b>每种介质一个生成器</b>，不能互相顶替。</div></div>
+    <div class="k"><div class="n">教学类</div><div class="c">7</div><div class="d">追问、诊断、复盘、主持。<b>它们不讲课，只把学生的判断顶回去。</b></div></div>
+    <div class="k"><div class="n">角色类</div><div class="c">6</div><div class="d">竞品产品经理、渠道商、四位评审。<b>立场互相冲突是设计出来的。</b></div></div>
+    <div class="k"><div class="n">人群类</div><div class="c">5</div><div class="d">替抽样的数字人说话。<b>只能代表名单上的人，不能创造名单外的人。</b></div></div>
+  </div>
+
+  <div class="stack">
+    <div class="scol">
+      <div class="hd">一个智能体由三段提示词构成</div>
+      <div class="seg on"><div class="t">系统提示词 · 它是谁</div><div class="d">定人格与禁区。人群发声者被写死：<b>不评价理论、不做总结、不给建议、不用教师口吻。</b></div></div>
+      <div class="seg"><div class="t">用户提示词 · 这次给它什么</div><div class="d">全是占位符。市场背景、本轮动作、<b>本轮真实结算结果（标注「不可更改，不可质疑」）</b>、需要代言的名单。</div></div>
+      <div class="seg"><div class="t">强制提示词 · 必须交回什么形状</div><div class="d">只输出一个结构化对象，字段名与条数都写死。<b>它不决定说什么，只决定交回来什么结构。</b></div></div>
+    </div>
+    <div class="scol">
+      <div class="hd">交回来之后，平台还要再验一道</div>
+      <div class="seg on"><div class="t">契约校验</div><div class="d">按声明的结构逐字段校验：<b>该有的字段有没有、条数对不对、是不是非空字符串。</b></div></div>
+      <div class="seg"><div class="t">失败则带错误重试一次</div><div class="d">把具体哪一条不合格写回给模型再试一遍，<b>而不是笼统地说「格式错了」。</b></div></div>
+      <div class="seg"><div class="t">再失败则降级，绝不崩前端</div><div class="d">降级次数记入调用日志，<b>作为平台质量指标，而不是日志细节。</b></div></div>
+    </div>
+  </div>
+
+  <div class="guard">
+    <div class="t">为什么提示词<br>不够，还要契约</div>
+    <div class="d">提示词是<b>请求</b>，契约是<b>保证</b>。大模型的不确定性必须由一个校验层兜住——否则「每个人各说一句话」就会变成「模型高兴说几句说几句」，数字人的声音和结算结果就对不上了。</div>
+  </div>
+
+  <div class="tail">
+    三十八个智能体全部来自同一套机制：<b>人格写进系统提示词，事实通过占位符注入，形状由契约锁死。</b>换课只换资产，不换机制。
+  </div>
+
+
+</body>
+</html>

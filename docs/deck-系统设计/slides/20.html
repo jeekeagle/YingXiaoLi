@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>功能全景：四个端，一套资产</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .map { position: absolute; left: var(--pad); top: 232px; width: 1700px; display: flex; gap: 24px; }
+  .zone { flex: 1; }
+  .zone .hd { padding-bottom: 16px; border-bottom: 3px solid var(--line); margin-bottom: 20px; }
+  .zone.on .hd { border-bottom-color: var(--accent); }
+  .zone .hd .t { font-size: 30px; font-weight: 900; }
+  .zone.on .hd .t { color: var(--accent); }
+  .zone .hd .s { font-size: 19px; color: var(--ink-3); margin-top: 6px; }
+  .zone .ls { }
+  .zone .it { padding: 13px 0; border-bottom: 1px solid var(--line-soft); }
+  .zone .it .n { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
+  .zone .it .d { font-size: 19px; color: var(--ink-3); line-height: 1.5; }
+  .zone .it .d b { color: var(--ink-2); font-weight: 700; }
+
+  .stat { position: absolute; left: var(--pad); top: 836px; width: 1700px; display: flex; gap: 20px; }
+  .stat .c { flex: 1; background: var(--accent-wash); border-radius: 4px; padding: 18px 20px 20px; text-align: center; }
+  .stat .c .n { font-size: 38px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+  .stat .c .k { font-size: 19px; color: var(--ink-2); }
+  .tail { position: absolute; left: var(--pad); top: 950px; width: 1700px; font-size: 23px; color: var(--ink-2); line-height: 1.6; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">功能全景：四个端，一套资产</div>
+  <div class="rule"></div>
+
+  <div class="map">
+    <div class="zone on">
+      <div class="hd"><div class="t">学生端</div><div class="s">一个工作台，四种能力</div></div>
+      <div class="ls">
+        <div class="it"><div class="n">实验操作台</div><div class="d">交方案、看结算、读归因，<b>四轮一屏</b></div></div>
+        <div class="it"><div class="n">人群发言</div><div class="d">抽样消费者逐个开口，<b>每句都能追到一个人的画像</b></div></div>
+        <div class="it"><div class="n">理论对话</div><div class="d">带着困惑进来，被追问三轮</div></div>
+        <div class="it"><div class="n">方案评审</div><div class="d">四位评审同时审，<b>分数可按表复算</b></div></div>
+        <div class="it"><div class="n">我的复盘</div><div class="d">决策序列、利润曲线、教练点评</div></div>
+      </div>
+    </div>
+    <div class="zone">
+      <div class="hd"><div class="t">教师端</div><div class="s">从开课到下课的全过程</div></div>
+      <div class="ls">
+        <div class="it"><div class="n">开课向导</div><div class="d">选模式、挑资产、生成介质，<b>三步开一局</b></div></div>
+        <div class="it"><div class="n">班级与名册</div><div class="d">班级、助教、学生名单与班级码</div></div>
+        <div class="it"><div class="n">教学台</div><div class="d">看每个学生走到哪一幕、交了什么方案</div></div>
+        <div class="it"><div class="n">模式装配器</div><div class="d">可视化编排阶段，<b>实时体检</b></div></div>
+        <div class="it"><div class="n">教学数据</div><div class="d">全班决策序列导出，可做跨学生对比</div></div>
+      </div>
+    </div>
+    <div class="zone">
+      <div class="hd"><div class="t">学校管理端</div><div class="s">只管本校，看不到别校</div></div>
+      <div class="ls">
+        <div class="it"><div class="n">成员与角色</div><div class="d">邀请教师、设课程负责人与助教</div></div>
+        <div class="it"><div class="n">本校资产</div><div class="d">派生内置智能体、风格、介质、角色</div></div>
+        <div class="it"><div class="n">课堂记录</div><div class="d">本校全部会话与介质实例</div></div>
+        <div class="it"><div class="n">用量与配额</div><div class="d">调用次数、介质份数、班级上限</div></div>
+        <div class="it"><div class="n">审计日志</div><div class="d">谁在什么时候改了什么</div></div>
+      </div>
+    </div>
+    <div class="zone">
+      <div class="hd"><div class="t">平台运营端</div><div class="s">建学校、发资产、看不见课堂</div></div>
+      <div class="ls">
+        <div class="it"><div class="n">学校开通</div><div class="d">建租户、设配额</div></div>
+        <div class="it"><div class="n">内置资产发布</div><div class="d">智能体、介质、风格、案例下发到校</div></div>
+        <div class="it"><div class="n">模型路由</div><div class="d">主备模型、失败自动切换</div></div>
+        <div class="it"><div class="n">全站用量</div><div class="d">调用量、降级率、失败分布</div></div>
+        <div class="it"><div class="n">演示台</div><div class="d">零输入跑完整堂课，<b>现场演示专用</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat">
+    <div class="c"><div class="n">40</div><div class="k">个页面</div></div>
+    <div class="c"><div class="n">23</div><div class="k">张数据表</div></div>
+    <div class="c"><div class="n">20</div><div class="k">个内核模块</div></div>
+    <div class="c"><div class="n">7</div><div class="k">套开箱模式</div></div>
+    <div class="c"><div class="n">5</div><div class="k">类角色权限</div></div>
+  </div>
+
+  <div class="tail">
+    四个端共用<b>同一批资产与同一个运行时</b>。学生端看到的是一堂课，教师端看到的是一个班，学校看到的是一所学校，平台看到的是全国。
+  </div>
+
+
+</body>
+</html>

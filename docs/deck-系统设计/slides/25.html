@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>评估：给「你赚了多少」一个客观参照系</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .chart { position: absolute; left: var(--pad); top: 236px; width: 1000px; }
+  .chart .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 18px; }
+  .plot { position: relative; height: 390px; border-left: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+  .gl { position: absolute; left: -76px; width: 66px; text-align: right; font-size: 18px; color: var(--ink-3); }
+  .gridl { position: absolute; left: 0; width: 100%; border-top: 1px dashed var(--line-soft); }
+  .cap { position: absolute; left: 0; width: 100%; border-top: 3px dashed var(--accent); }
+  .capl { position: absolute; right: 6px; top: 10px; font-size: 19px; font-weight: 900; color: var(--accent); white-space: nowrap; }
+  .band { position: absolute; left: 0; bottom: 0; background: var(--accent-wash); }
+  .bandl { position: absolute; bottom: 12px; font-size: 19px; color: var(--accent); font-weight: 700; text-align: center; }
+  .bar { position: absolute; width: 26px; background: var(--line); border-radius: 2px 2px 0 0; }
+  .bar.on { background: var(--accent); }
+  .barl { position: absolute; width: 80px; text-align: center; font-size: 19px; font-weight: 700; }
+  .barl.on { color: var(--accent); font-weight: 900; }
+  .xax { display: flex; margin-top: 14px; }
+  .xax div { flex: 1; text-align: center; font-size: 19px; color: var(--ink-3); }
+
+  .side { position: absolute; left: 1160px; top: 236px; width: 650px; }
+  .side .hd { font-size: 21px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 18px; }
+  .rule2 { border-top: 1px solid var(--line); padding: 18px 0 20px; }
+  .rule2:last-of-type { border-bottom: 1px solid var(--line); }
+  .rule2 .t { font-size: 24px; font-weight: 900; margin-bottom: 10px; }
+  .rule2 .t.acc { color: var(--accent); }
+  .rule2 .d { font-size: 20px; color: var(--ink-2); line-height: 1.6; }
+  .rule2 .d b { color: var(--ink); font-weight: 700; }
+
+  .tail { position: absolute; left: var(--pad); top: 884px; width: 1700px; font-size: 24px; color: var(--ink-2); line-height: 1.65; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">评估：给「你赚了多少」一个客观参照系</div>
+  <div class="rule"></div>
+
+  <div class="chart">
+    <div class="hd">单轮利润 —— 学生四轮定价与理论最优（实测，5 个种子取均值）</div>
+    <div class="plot">
+      <div class="gridl" style="bottom: 390px"></div>
+      <div class="gl" style="bottom: 380px">25,000</div>
+      <div class="gridl" style="bottom: 312px"></div>
+      <div class="gl" style="bottom: 302px">20,000</div>
+      <div class="gridl" style="bottom: 234px"></div>
+      <div class="gl" style="bottom: 224px">15,000</div>
+      <div class="gridl" style="bottom: 156px"></div>
+      <div class="gl" style="bottom: 146px">10,000</div>
+      <div class="gridl" style="bottom: 78px"></div>
+      <div class="gl" style="bottom: 68px">5,000</div>
+      <div class="gridl" style="bottom: 0px"></div>
+      <div class="gl" style="bottom: -10px">0</div>
+      <div class="cap" style="bottom: 371px"><div class="capl">上界 23,760</div></div>
+      <div class="band" style="left: 100px; width: 600px; height: 390px"></div>
+      <div class="bandl" style="left: 100px; width: 600px">安全区间 114~156</div>
+      <div class="bar" style="left: 87px; bottom: 0; height: 129px"></div>
+      <div class="barl" style="left: 60px; bottom: 137px">8,292</div>
+      <div class="bar" style="left: 287px; bottom: 0; height: 202px"></div>
+      <div class="barl" style="left: 260px; bottom: 210px">12,950</div>
+      <div class="bar" style="left: 487px; bottom: 0; height: 58px"></div>
+      <div class="barl" style="left: 460px; bottom: 66px">3,743</div>
+      <div class="bar" style="left: 687px; bottom: 0; height: 218px"></div>
+      <div class="barl" style="left: 660px; bottom: 226px">13,949</div>
+      <div class="bar on" style="left: 887px; bottom: 0; height: 365px"></div>
+      <div class="barl on" style="left: 860px; bottom: 373px">23,382</div>
+    </div>
+    <div class="xax">
+      <div>定价 100</div>
+      <div>定价 110</div>
+      <div>定价 160</div>
+      <div>定价 120</div>
+      <div>定价 126 零投放</div>
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="hd">参照系从哪来，为什么它可信</div>
+    <div class="rule2"><div class="t acc">上界不是「另一个模型猜的答案」</div><div class="d">它用<b>与结算引擎完全相同的转化公式</b>，只是把随机项换成期望值，遍历 21×7×3 的网格求上界。它给的是<b>期望值上的极限</b>——单次结算有随机波动，实测可以略微超过它，但不会差出一个量级。</div></div>
+    <div class="rule2"><div class="t">给区间，不给单点</div><div class="d">安全区间取网格上<b>利润不低于最优点 92%</b> 的价格带。要求命中某一个数字不符合真实经营，也不公平。</div></div>
+    <div class="rule2"><div class="t">有客观基准的才给分</div><div class="d">利润效率、定价命中率、投放纪律有数学参照，给分数是诚实的；<b>风险偏好、策略稳定性没有好坏</b>——稳健可能是纪律也可能是不敢试，只给标签与解释。</div></div>
+  </div>
+
+  <div class="tail">
+    没有参照系的利润数字没有教学意义：<b>赚 8 万是多是少，取决于这个市场本来能赚多少。</b>这里给出的不是一个分数，而是一个可以自己复算的坐标。
+  </div>
+
+
+</body>
+</html>

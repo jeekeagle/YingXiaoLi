@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>数字人群</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .left { position: absolute; left: var(--pad); top: 240px; width: 820px; }
+  .left .hd { font-size: 34px; font-weight: 900; padding-bottom: 18px; border-bottom: 3px solid var(--ink); margin-bottom: 26px; }
+  .split { display: flex; gap: 24px; margin-bottom: 26px; }
+  .half { flex: 1; border: 2px solid var(--line); border-radius: 4px; padding: 22px 24px 24px; }
+  .half .k { font-size: 20px; letter-spacing: 0.1em; color: var(--ink-3); margin-bottom: 14px; }
+  .half .t { font-size: 26px; font-weight: 900; margin-bottom: 14px; }
+  .half .d { font-size: 21px; color: var(--ink-2); line-height: 1.62; }
+  .half .d b { color: var(--ink); font-weight: 700; }
+  .steps { }
+  .st { display: flex; gap: 20px; padding: 16px 0; border-top: 1px solid var(--line-soft); }
+  .st:last-child { border-bottom: 1px solid var(--line-soft); }
+  .st .n { width: 40px; font-size: 22px; font-weight: 900; color: var(--ink-3); }
+  .st .t { font-size: 23px; font-weight: 700; width: 150px; }
+  .st .d { flex: 1; font-size: 21px; color: var(--ink-2); line-height: 1.55; }
+  .right { position: absolute; left: 990px; top: 240px; width: 820px; }
+  .right .hd { font-size: 34px; font-weight: 900; padding-bottom: 18px; border-bottom: 3px solid var(--accent); color: var(--accent); margin-bottom: 26px; }
+  .val { display: flex; gap: 20px; margin-bottom: 26px; }
+  .v { flex: 1; text-align: center; background: var(--accent-wash); border-radius: 4px; padding: 20px 10px 22px; }
+  .v .n { font-size: 40px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 10px; }
+  .v .k { font-size: 19px; color: var(--ink-3); }
+  .dims { }
+  .dim { padding: 16px 0; border-top: 1px solid var(--line-soft); }
+  .dim:last-child { border-bottom: 1px solid var(--line-soft); }
+  .dim .t { display: flex; justify-content: space-between; font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+  .dim .t span { font-weight: 400; color: var(--ink-3); }
+  .dim .b { height: 10px; background: var(--line-soft); border-radius: 5px; position: relative; }
+  .dim .b i { position: absolute; top: 0; height: 10px; background: var(--accent); border-radius: 5px; }
+  .dim .b u { position: absolute; top: -3px; width: 3px; height: 16px; background: var(--ink); }
+  .tail { position: absolute; left: var(--pad); top: 884px; width: 1700px; font-size: 25px; color: var(--ink-2); line-height: 1.7; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">数字人群：数值维度驱动结算，分类维度驱动话语</div>
+  <div class="rule"></div>
+
+  <div class="left">
+    <div class="hd">每个成员的两种属性，严格分工</div>
+    <div class="split">
+      <div class="half"><div class="k">连续量</div><div class="t">进结算函数</div><div class="d">价格敏感度、品牌忠诚度、渠道偏好、从众倾向、收入。<b>它们决定这个人买不买。</b></div></div>
+      <div class="half"><div class="k">分类量</div><div class="t">进提示词与校验</div><div class="d">城市、年龄、渠道、健康关注度。<b>它们决定「这个人是谁」。</b></div></div>
+    </div>
+    <div class="steps">
+      <div class="st"><div class="n">01</div><div class="t">骨架分配</div><div class="d">用最大余数法把名额精确分给各原型人群，份额不因取整而漂移</div></div>
+      <div class="st"><div class="n">02</div><div class="t">边际抽样</div><div class="d">每个成员在各维度上按取值偏好加权抽取，保持目标分布的形状</div></div>
+      <div class="st"><div class="n">03</div><div class="t">结构修补</div><div class="d">偏差超标时<b>就地改写而不是重抽</b>——重抽会破坏已生成个体的连续量</div></div>
+      <div class="st"><div class="n">04</div><div class="t">一次生成后固定</div><div class="d">六百人的画像由确定性随机数一次生成，此后不变。<b>同一堂课所有学生看到的是同一批人。</b></div></div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="hd">效度检验：逐维度拆解，不是一个总分</div>
+    <div class="val">
+      <div class="v"><div class="n">240</div><div class="k">样本量</div></div>
+      <div class="v"><div class="n">0.053</div><div class="k">平均偏离</div></div>
+      <div class="v"><div class="n">0.103</div><div class="k">最大偏离</div></div>
+    </div>
+    <div class="dims">
+      <div class="dim"><div class="t">月可支配收入<span>偏离 0.103 · 显著</span></div><div class="b"><i style="left: 32.9%; width: 15.4%"></i><u style="left: 42%"></u></div></div>
+      <div class="dim"><div class="t">主力购买渠道<span>偏离 0.054 · 可接受</span></div><div class="b"><i style="left: 38.3%; width: 8.8%"></i><u style="left: 45%"></u></div></div>
+      <div class="dim"><div class="t">年龄段<span>偏离 0.042 · 良好</span></div><div class="b"><i style="left: 45%; width: 4.2%"></i><u style="left: 45%"></u></div></div>
+      <div class="dim"><div class="t">城市等级<span>偏离 0.038 · 良好</span></div><div class="b"><i style="left: 45%; width: 3.8%"></i><u style="left: 45%"></u></div></div>
+    </div>
+  </div>
+
+  <div class="tail">
+    如果只给一个「效度 0.87」，学生看完就忘了；给出<b>「城市偏离 0.04，收入偏离 0.10」</b>，学生能看出问题在样本的收入结构上。<b>逐维度拆解，学生会看见原因。</b>
+  </div>
+
+</body>
+</html>

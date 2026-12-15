@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>介质供给：二十种介质，三十一套风格</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<style>
+
+  .mtx { position: absolute; left: var(--pad); top: 232px; width: 1700px; display: flex; gap: 46px; }
+  .mleft { width: 600px; }
+  .mright { flex: 1; }
+  .big { font-size: 104px; font-weight: 900; line-height: 1; color: var(--accent); letter-spacing: -0.03em; margin-bottom: 12px; }
+  .bigcap { font-size: 24px; color: var(--ink-2); margin-bottom: 30px; }
+  .bigcap b { color: var(--ink); font-weight: 700; }
+  .eq { border-top: 1px solid var(--line); padding: 18px 0; display: flex; align-items: baseline; gap: 16px; }
+  .eq:last-child { border-bottom: 1px solid var(--line); }
+  .eq .a { font-size: 34px; font-weight: 900; width: 96px; }
+  .eq .b { font-size: 21px; color: var(--ink-2); line-height: 1.55; }
+  .eq .b b { color: var(--ink); font-weight: 700; }
+
+  .mright .hd { font-size: 26px; font-weight: 900; margin-bottom: 16px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 14px; margin-bottom: 24px; }
+  .cell { border-left: 3px solid var(--line); padding: 6px 0 6px 12px; }
+  .cell.on { border-left-color: var(--accent); }
+  .cell .n { font-size: 20px; font-weight: 700; line-height: 1.3; }
+  .cell.on .n { color: var(--accent); }
+  .cell .m { font-size: 17px; color: var(--ink-3); margin-top: 4px; }
+
+  .cls { display: flex; gap: 14px; margin-bottom: 20px; }
+  .cls .c { flex: 1; background: var(--accent-wash); border-radius: 4px; padding: 16px 18px 18px; }
+  .cls .c .t { font-size: 21px; font-weight: 900; color: var(--accent); margin-bottom: 8px; }
+  .cls .c .d { font-size: 19px; color: var(--ink-2); line-height: 1.55; }
+
+  .tail { position: absolute; left: var(--pad); top: 924px; width: 1700px; font-size: 23px; color: var(--ink-2); line-height: 1.6; }
+  .tail b { color: var(--ink); font-weight: 700; }
+
+</style>
+</head>
+<body>
+  <div class="course">营小理 · 系统设计</div>
+
+  <div class="title">介质供给：二十种介质，三十一套风格</div>
+  <div class="rule"></div>
+
+  <div class="mtx">
+    <div class="mleft">
+      <div class="big">620</div>
+      <div class="bigcap">种可交付的介质组合 —— <b>二十种介质乘三十一套风格。</b></div>
+      <div class="eq"><div class="a">20</div><div class="b"><b>介质定义</b>：每种声明自己的容器、生成器、默认风格，以及它在课堂上要学生做什么。</div></div>
+      <div class="eq"><div class="a">31</div><div class="b"><b>表达风格</b>：从学术纸感到枯山水。同一份内容换风格，<b>教学意图不变，只换气质。</b></div></div>
+      <div class="eq"><div class="a">86</div><div class="b"><b>已生成实例</b>：演示课的全部介质已预先落库，<b>现场不依赖模型是否可用。</b></div></div>
+    </div>
+    <div class="mright">
+      <div class="hd">二十种介质，各自声明「学生要做什么」</div>
+    <div class="grid">
+      <div class="cell on"><div class="n">教学简报</div><div class="m">4 分钟</div></div>
+      <div class="cell on"><div class="n">教学页</div><div class="m">12 分钟</div></div>
+      <div class="cell on"><div class="n">问题链课件</div><div class="m">10 分钟</div></div>
+      <div class="cell on"><div class="n">结构化阅读</div><div class="m">8 分钟</div></div>
+      <div class="cell"><div class="n">判分练习</div><div class="m">8 分钟</div></div>
+      <div class="cell"><div class="n">注释本</div><div class="m">5 分钟</div></div>
+      <div class="cell on"><div class="n">决策速查卡</div><div class="m">5 分钟</div></div>
+      <div class="cell on"><div class="n">一图读懂</div><div class="m">3 分钟</div></div>
+      <div class="cell"><div class="n">时间线</div><div class="m">4 分钟</div></div>
+      <div class="cell"><div class="n">白话解读</div><div class="m">6 分钟</div></div>
+      <div class="cell"><div class="n">案例拆解</div><div class="m">15 分钟</div></div>
+      <div class="cell"><div class="n">案例库</div><div class="m">8 分钟</div></div>
+      <div class="cell"><div class="n">概念关系图</div><div class="m">自主探索</div></div>
+      <div class="cell"><div class="n">溯源理解</div><div class="m">课后</div></div>
+      <div class="cell"><div class="n">理论推演</div><div class="m">课后</div></div>
+      <div class="cell"><div class="n">展示网页</div><div class="m">5 分钟</div></div>
+      <div class="cell"><div class="n">挑战任务</div><div class="m">课后</div></div>
+      <div class="cell"><div class="n">讲稿（可配音）</div><div class="m">听</div></div>
+      <div class="cell"><div class="n">听书解读</div><div class="m">听</div></div>
+      <div class="cell"><div class="n">双人播客讲稿</div><div class="m">听</div></div>
+    </div>
+      <div class="cls">
+        <div class="c"><div class="t">只发不收就等于没发</div><div class="d">每种介质都写死了学生的动作与教师的动作，并附一句提醒：这一页最常见的失败是什么。</div></div>
+        <div class="c"><div class="t">登记同步返回，生成异步执行</div><div class="d">阶段声明要哪几种介质，登记立刻返回；生成在后台跑，结果缓存到会话上，<b>翻回这一幕不会重算。</b></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tail">
+    介质不是「好看的附件」。<b>每一种都对应一个必须发生的学生动作</b>——读完要写一句、看完要投票、听完要记一个反直觉的点。没有动作的介质，平台不提供。
+  </div>
+
+
+</body>
+</html>
