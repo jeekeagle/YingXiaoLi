@@ -10,3 +10,9 @@ data/audio/
 data/shots/
 docs/deck-系统设计/_shots/
 _verify*.mjs
+# 运行期数据与日志（PGlite 数据库目录、临时验证文件、服务日志）不入库
+data/pgdata-fresh/
+data/tmp/
+data/*.log
+postmaster.pid
+scripts/tmp-*
